@@ -85,101 +85,164 @@
                         <svg class="w-3 h-3 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
                     </button>
                     <div id="addMenu" class="hidden absolute right-0 mt-2 w-80 max-h-[82vh] overflow-y-auto bg-white text-slate-800 rounded-2xl shadow-2xl border border-slate-200 p-2.5 z-50 text-xs space-y-2.5">
+                        <!-- Pencarian Cepat Komponen -->
+                        <div class="sticky top-0 bg-white pb-1.5 z-10 border-b border-slate-100">
+                            <input id="librarySearchInput" type="text" oninput="filterComponentLibrary(this.value)" placeholder="🔍 Cari MCB, Kontaktor, PLC, Busbar..." class="w-full px-2.5 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-blue-500">
+                        </div>
                         <!-- Kategori 1: Struktur Panel -->
-                        <div>
+                        <div class="lib-section">
                             <div class="px-2 py-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-400 bg-slate-50 rounded-md mb-1">Rel Omega & Duk Kabel (Bisa Atur Panjang)</div>
                             <div class="grid grid-cols-2 gap-1">
-                                <button onclick="addStructuralComponent('din_rail', 'horizontal')" class="text-left px-2.5 py-1.5 rounded-lg hover:bg-slate-100 font-semibold border border-slate-200 flex items-center gap-1.5"><span>🔩</span> Rel Omega Horisontal</button>
-                                <button onclick="addStructuralComponent('din_rail', 'vertical')" class="text-left px-2.5 py-1.5 rounded-lg hover:bg-slate-100 font-semibold border border-slate-200 flex items-center gap-1.5"><span>🔩</span> Rel Omega Vertikal</button>
-                                <button onclick="addStructuralComponent('duct', 'horizontal')" class="text-left px-2.5 py-1.5 rounded-lg hover:bg-slate-100 font-semibold border border-slate-200 flex items-center gap-1.5"><span>🛣️</span> Duk Kabel Horisontal</button>
-                                <button onclick="addStructuralComponent('duct', 'vertical')" class="text-left px-2.5 py-1.5 rounded-lg hover:bg-slate-100 font-semibold border border-slate-200 flex items-center gap-1.5"><span>🛣️</span> Duk Kabel Vertikal</button>
+                                <button onclick="addStructuralComponent('din_rail', 'horizontal')" class="lib-item text-left px-2.5 py-1.5 rounded-lg hover:bg-slate-100 font-semibold border border-slate-200 flex items-center gap-1.5"><span>🔩</span> Rel Omega Horisontal</button>
+                                <button onclick="addStructuralComponent('din_rail', 'vertical')" class="lib-item text-left px-2.5 py-1.5 rounded-lg hover:bg-slate-100 font-semibold border border-slate-200 flex items-center gap-1.5"><span>🔩</span> Rel Omega Vertikal</button>
+                                <button onclick="addStructuralComponent('duct', 'horizontal')" class="lib-item text-left px-2.5 py-1.5 rounded-lg hover:bg-slate-100 font-semibold border border-slate-200 flex items-center gap-1.5"><span>🛣️</span> Duk Kabel Horisontal</button>
+                                <button onclick="addStructuralComponent('duct', 'vertical')" class="lib-item text-left px-2.5 py-1.5 rounded-lg hover:bg-slate-100 font-semibold border border-slate-200 flex items-center gap-1.5"><span>🛣️</span> Duk Kabel Vertikal</button>
                             </div>
                         </div>
 
                         <!-- Kategori 2: Proteksi -->
-                        <div>
-                            <div class="px-2 py-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-400 bg-slate-50 rounded-md mb-1">Proteksi (MCB & ELCB)</div>
+                        <div class="lib-section">
+                            <div class="px-2 py-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-400 bg-slate-50 rounded-md mb-1">Proteksi & Pemutus Utama (MCCB / MCB / ELCB)</div>
                             <div class="grid grid-cols-2 gap-1">
-                                <button onclick="addDeviceComponent('mcb1')" class="text-left px-2.5 py-1.5 rounded-lg hover:bg-slate-100 font-medium flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-slate-700"></span> MCB 1 Fasa</button>
-                                <button onclick="addDeviceComponent('mcb3')" class="text-left px-2.5 py-1.5 rounded-lg hover:bg-slate-100 font-medium flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-slate-900"></span> MCB 3 Fasa</button>
-                                <button onclick="addDeviceComponent('elcb1')" class="text-left px-2.5 py-1.5 rounded-lg hover:bg-slate-100 font-medium flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-sky-600"></span> ELCB 1 Fasa</button>
-                                <button onclick="addDeviceComponent('elcb3')" class="text-left px-2.5 py-1.5 rounded-lg hover:bg-slate-100 font-medium flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-indigo-600"></span> ELCB 3 Fasa</button>
+                                <button onclick="addDeviceComponent('mccb3')" class="lib-item text-left px-2.5 py-1.5 rounded-lg hover:bg-slate-100 font-semibold text-slate-900 flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-slate-950"></span> MCCB 3 Fasa</button>
+                                <button onclick="addDeviceComponent('fuse')" class="lib-item text-left px-2.5 py-1.5 rounded-lg hover:bg-slate-100 font-medium flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-amber-500"></span> Fuse Holder</button>
+                                <button onclick="addDeviceComponent('mcb1')" class="lib-item text-left px-2.5 py-1.5 rounded-lg hover:bg-slate-100 font-medium flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-slate-700"></span> MCB 1 Fasa</button>
+                                <button onclick="addDeviceComponent('mcb3')" class="lib-item text-left px-2.5 py-1.5 rounded-lg hover:bg-slate-100 font-medium flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-slate-900"></span> MCB 3 Fasa</button>
+                                <button onclick="addDeviceComponent('elcb1')" class="lib-item text-left px-2.5 py-1.5 rounded-lg hover:bg-slate-100 font-medium flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-sky-600"></span> ELCB 1 Fasa</button>
+                                <button onclick="addDeviceComponent('elcb3')" class="lib-item text-left px-2.5 py-1.5 rounded-lg hover:bg-slate-100 font-medium flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-indigo-600"></span> ELCB 3 Fasa</button>
                             </div>
                         </div>
 
-                        <!-- Kategori 3: Kontrol & Otomasi -->
-                        <div>
-                            <div class="px-2 py-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-400 bg-slate-50 rounded-md mb-1">Kontrol & Otomasi</div>
+                        <!-- Kategori 3: Kontrol, Relay & Otomasi -->
+                        <div class="lib-section">
+                            <div class="px-2 py-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-400 bg-slate-50 rounded-md mb-1">Kontrol, Relay & Otomasi</div>
                             <div class="grid grid-cols-2 gap-1">
-                                <button onclick="addDeviceComponent('contactor')" class="text-left px-2.5 py-1.5 rounded-lg hover:bg-slate-100 font-medium flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-slate-800"></span> Magnetik Kontaktor</button>
-                                <button onclick="addDeviceComponent('contactor_tor')" class="text-left px-2.5 py-1.5 rounded-lg hover:bg-slate-100 font-medium flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-blue-700"></span> Kontaktor + TOR</button>
-                                <button onclick="addDeviceComponent('smart_relay')" class="text-left px-2.5 py-1.5 rounded-lg hover:bg-slate-100 font-medium flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-emerald-600"></span> Smart Relay</button>
-                                <button onclick="addDeviceComponent('plc')" class="text-left px-2.5 py-1.5 rounded-lg hover:bg-slate-100 font-medium flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-amber-600"></span> PLC Modul</button>
+                                <button onclick="addDeviceComponent('contactor')" class="lib-item text-left px-2.5 py-1.5 rounded-lg hover:bg-slate-100 font-medium flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-slate-800"></span> Magnetik Kontaktor</button>
+                                <button onclick="addDeviceComponent('contactor_tor')" class="lib-item text-left px-2.5 py-1.5 rounded-lg hover:bg-slate-100 font-medium flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-blue-700"></span> Kontaktor + TOR</button>
+                                <button onclick="addDeviceComponent('timer_tdr')" class="lib-item text-left px-2.5 py-1.5 rounded-lg hover:bg-slate-100 font-medium flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-orange-500"></span> Timer Relay (TDR)</button>
+                                <button onclick="addDeviceComponent('relay_my')" class="lib-item text-left px-2.5 py-1.5 rounded-lg hover:bg-slate-100 font-medium flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-cyan-500"></span> Relay Kaca MY2/MY4</button>
+                                <button onclick="addDeviceComponent('pfr_relay')" class="lib-item text-left px-2.5 py-1.5 rounded-lg hover:bg-slate-100 font-medium flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-rose-600"></span> Phase Failure Relay</button>
+                                <button onclick="addDeviceComponent('smps_dc')" class="lib-item text-left px-2.5 py-1.5 rounded-lg hover:bg-slate-100 font-medium flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-teal-600"></span> Power Supply 24V DC</button>
+                                <button onclick="addDeviceComponent('smart_relay')" class="lib-item text-left px-2.5 py-1.5 rounded-lg hover:bg-slate-100 font-medium flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-emerald-600"></span> Smart Relay</button>
+                                <button onclick="addDeviceComponent('plc')" class="lib-item text-left px-2.5 py-1.5 rounded-lg hover:bg-slate-100 font-medium flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-amber-600"></span> PLC Modul</button>
+                                <button onclick="addDeviceComponent('vsd_inverter')" class="lib-item text-left px-2.5 py-1.5 rounded-lg hover:bg-slate-100 font-medium flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-purple-700"></span> VSD / Inverter 3F</button>
+                                <button onclick="addDeviceComponent('control_trafo')" class="lib-item text-left px-2.5 py-1.5 rounded-lg hover:bg-slate-100 font-medium flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-amber-800"></span> Trafo Kontrol</button>
                             </div>
                         </div>
 
-                        <!-- Kategori 4: Pintu Panel -->
-                        <div>
-                            <div class="px-2 py-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-400 bg-slate-50 rounded-md mb-1">Komponen Pintu Panel</div>
+                        <!-- Kategori 4: Pintu Panel & Aksesori -->
+                        <div class="lib-section">
+                            <div class="px-2 py-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-400 bg-slate-50 rounded-md mb-1">Komponen Pintu Panel & Aksesori</div>
                             <div class="grid grid-cols-2 gap-1">
-                                <button onclick="addDeviceComponent('selector')" class="text-left px-2.5 py-1.5 rounded-lg hover:bg-slate-100 font-medium flex items-center gap-1.5"><span>🎛️</span> Selector Switch</button>
-                                <button onclick="addNewComponent('pushbutton', '#16a34a', 'S-45', '(START)', 'ON')" class="text-left px-2.5 py-1.5 rounded-lg hover:bg-slate-100 font-medium flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-green-600"></span> Push Button</button>
-                                <button onclick="addNewComponent('lamp', '#16a34a', 'H4', '(INDIKATOR)')" class="text-left px-2.5 py-1.5 rounded-lg hover:bg-slate-100 font-medium flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Pilot Lamp</button>
-                                <button onclick="addNewComponent('pushbutton', '#dc2626', 'S-46', '(EMERGENCY)', 'EMG')" class="text-left px-2.5 py-1.5 rounded-lg hover:bg-slate-100 font-medium flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-red-600"></span> Tombol Emergency</button>
+                                <button onclick="addDeviceComponent('selector')" class="lib-item text-left px-2.5 py-1.5 rounded-lg hover:bg-slate-100 font-medium flex items-center gap-1.5"><span>🎛️</span> Selector Switch</button>
+                                <button onclick="addDeviceComponent('selector_volt')" class="lib-item text-left px-2.5 py-1.5 rounded-lg hover:bg-slate-100 font-medium flex items-center gap-1.5"><span>🎚️</span> Selector Voltmeter</button>
+                                <button onclick="addDeviceComponent('selector_amp')" class="lib-item text-left px-2.5 py-1.5 rounded-lg hover:bg-slate-100 font-medium flex items-center gap-1.5"><span>🎚️</span> Selector Amperemeter</button>
+                                <button onclick="addNewComponent('pushbutton', '#16a34a', 'S-45', '(START)', 'ON')" class="lib-item text-left px-2.5 py-1.5 rounded-lg hover:bg-slate-100 font-medium flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-green-600"></span> Push Button</button>
+                                <button onclick="addNewComponent('lamp', '#16a34a', 'H4', '(INDIKATOR)')" class="lib-item text-left px-2.5 py-1.5 rounded-lg hover:bg-slate-100 font-medium flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Pilot Lamp</button>
+                                <button onclick="addNewComponent('pushbutton', '#dc2626', 'S-46', '(EMERGENCY)', 'EMG')" class="lib-item text-left px-2.5 py-1.5 rounded-lg hover:bg-slate-100 font-medium flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-red-600"></span> Tombol Emergency</button>
+                                <button onclick="addDeviceComponent('buzzer')" class="lib-item text-left px-2.5 py-1.5 rounded-lg hover:bg-slate-100 font-medium flex items-center gap-1.5"><span>🔔</span> Buzzer / Alarm</button>
+                                <button onclick="addDeviceComponent('exhaust_fan')" class="lib-item text-left px-2.5 py-1.5 rounded-lg hover:bg-slate-100 font-medium flex items-center gap-1.5"><span>🌀</span> Exhaust Fan + Filter</button>
                             </div>
                         </div>
 
                         <!-- Kategori 4B: Alat Ukur Panel -->
-                        <div>
+                        <div class="lib-section">
                             <div class="px-2 py-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-400 bg-slate-50 rounded-md mb-1">Alat Ukur Panel (Metering)</div>
                             <div class="grid grid-cols-2 gap-1">
-                                <button onclick="addDeviceComponent('voltmeter')" class="text-left px-2.5 py-1.5 rounded-lg hover:bg-slate-100 font-medium flex items-center gap-1.5"><span class="w-4 h-4 rounded bg-slate-800 text-white text-[9px] font-bold flex items-center justify-center">V</span> Volt Meter</button>
-                                <button onclick="addDeviceComponent('amperemeter')" class="text-left px-2.5 py-1.5 rounded-lg hover:bg-slate-100 font-medium flex items-center gap-1.5"><span class="w-4 h-4 rounded bg-slate-800 text-white text-[9px] font-bold flex items-center justify-center">A</span> Ampere Meter</button>
-                                <button onclick="addDeviceComponent('freqmeter')" class="text-left px-2.5 py-1.5 rounded-lg hover:bg-slate-100 font-medium flex items-center gap-1.5"><span class="w-4 h-4 rounded bg-slate-800 text-white text-[8px] font-bold flex items-center justify-center">Hz</span> Frekuensi Meter</button>
-                                <button onclick="addDeviceComponent('wattmeter')" class="text-left px-2.5 py-1.5 rounded-lg hover:bg-slate-100 font-medium flex items-center gap-1.5"><span class="w-4 h-4 rounded bg-slate-800 text-white text-[9px] font-bold flex items-center justify-center">W</span> Watt Meter</button>
+                                <button onclick="addDeviceComponent('voltmeter')" class="lib-item text-left px-2.5 py-1.5 rounded-lg hover:bg-slate-100 font-medium flex items-center gap-1.5"><span class="w-4 h-4 rounded bg-slate-800 text-white text-[9px] font-bold flex items-center justify-center">V</span> Volt Meter</button>
+                                <button onclick="addDeviceComponent('amperemeter')" class="lib-item text-left px-2.5 py-1.5 rounded-lg hover:bg-slate-100 font-medium flex items-center gap-1.5"><span class="w-4 h-4 rounded bg-slate-800 text-white text-[9px] font-bold flex items-center justify-center">A</span> Ampere Meter</button>
+                                <button onclick="addDeviceComponent('freqmeter')" class="lib-item text-left px-2.5 py-1.5 rounded-lg hover:bg-slate-100 font-medium flex items-center gap-1.5"><span class="w-4 h-4 rounded bg-slate-800 text-white text-[8px] font-bold flex items-center justify-center">Hz</span> Frekuensi Meter</button>
+                                <button onclick="addDeviceComponent('wattmeter')" class="lib-item text-left px-2.5 py-1.5 rounded-lg hover:bg-slate-100 font-medium flex items-center gap-1.5"><span class="w-4 h-4 rounded bg-slate-800 text-white text-[9px] font-bold flex items-center justify-center">W</span> Watt Meter</button>
+                                <button onclick="addDeviceComponent('digital_meter')" class="lib-item col-span-2 text-left px-2.5 py-1.5 rounded-lg hover:bg-blue-50 text-blue-900 font-semibold border border-blue-200 flex items-center gap-1.5"><span class="px-1 rounded bg-blue-700 text-white text-[8px] font-bold">kWh</span> Digital Power Meter / kWh 3 Fasa</button>
+                            </div>
+                        </div>
+
+                        <!-- Kategori 4C: Trafo Instrumen, Busbar & Kapasitor Bank -->
+                        <div class="lib-section">
+                            <div class="px-2 py-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-400 bg-slate-50 rounded-md mb-1">Trafo Instrumen, Busbar & Kapasitor Bank</div>
+                            <div class="grid grid-cols-2 gap-1">
+                                <button onclick="addDeviceComponent('ct')" class="lib-item text-left px-2.5 py-1.5 rounded-lg hover:bg-slate-100 font-medium flex items-center gap-1.5"><span>🍩</span> Trafo Arus (CT)</button>
+                                <button onclick="addDeviceComponent('pt')" class="lib-item text-left px-2.5 py-1.5 rounded-lg hover:bg-slate-100 font-medium flex items-center gap-1.5"><span>🔌</span> Trafo Tegangan (PT)</button>
+                                <button onclick="addStructuralComponent('busbar', 'horizontal')" class="lib-item text-left px-2.5 py-1.5 rounded-lg hover:bg-orange-50 text-orange-900 font-semibold border border-orange-200 flex items-center gap-1.5"><span>🟧</span> Busbar Horisontal</button>
+                                <button onclick="addStructuralComponent('busbar', 'vertical')" class="lib-item text-left px-2.5 py-1.5 rounded-lg hover:bg-orange-50 text-orange-900 font-semibold border border-orange-200 flex items-center gap-1.5"><span>🟧</span> Busbar Vertikal</button>
+                                <button onclick="addDeviceComponent('pfr_controller')" class="lib-item text-left px-2.5 py-1.5 rounded-lg hover:bg-slate-100 font-medium flex items-center gap-1.5"><span>📟</span> PFR Controller</button>
+                                <button onclick="addDeviceComponent('capacitor_bank')" class="lib-item text-left px-2.5 py-1.5 rounded-lg hover:bg-slate-100 font-medium flex items-center gap-1.5"><span>🔋</span> Kapasitor Bank 3F</button>
+                            </div>
+                        </div>
+
+                        <!-- Kategori 3: Kontrol & Otomasi -->
+                        <div class="lib-section">
+                            <div class="px-2 py-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-400 bg-slate-50 rounded-md mb-1">Kontrol & Otomasi</div>
+                            <div class="grid grid-cols-2 gap-1">
+                                <button onclick="addDeviceComponent('contactor')" class="lib-item text-left px-2.5 py-1.5 rounded-lg hover:bg-slate-100 font-medium flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-slate-800"></span> Magnetik Kontaktor</button>
+                                <button onclick="addDeviceComponent('contactor_tor')" class="lib-item text-left px-2.5 py-1.5 rounded-lg hover:bg-slate-100 font-medium flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-blue-700"></span> Kontaktor + TOR</button>
+                                <button onclick="addDeviceComponent('smart_relay')" class="lib-item text-left px-2.5 py-1.5 rounded-lg hover:bg-slate-100 font-medium flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-emerald-600"></span> Smart Relay</button>
+                                <button onclick="addDeviceComponent('plc')" class="lib-item text-left px-2.5 py-1.5 rounded-lg hover:bg-slate-100 font-medium flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-amber-600"></span> PLC Modul</button>
+                            </div>
+                        </div>
+
+                        <!-- Kategori 4: Pintu Panel -->
+                        <div class="lib-section">
+                            <div class="px-2 py-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-400 bg-slate-50 rounded-md mb-1">Komponen Pintu Panel</div>
+                            <div class="grid grid-cols-2 gap-1">
+                                <button onclick="addDeviceComponent('selector')" class="lib-item text-left px-2.5 py-1.5 rounded-lg hover:bg-slate-100 font-medium flex items-center gap-1.5"><span>🎛️</span> Selector Switch</button>
+                                <button onclick="addNewComponent('pushbutton', '#16a34a', 'S-45', '(START)', 'ON')" class="lib-item text-left px-2.5 py-1.5 rounded-lg hover:bg-slate-100 font-medium flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-green-600"></span> Push Button</button>
+                                <button onclick="addNewComponent('lamp', '#16a34a', 'H4', '(INDIKATOR)')" class="lib-item text-left px-2.5 py-1.5 rounded-lg hover:bg-slate-100 font-medium flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Pilot Lamp</button>
+                                <button onclick="addNewComponent('pushbutton', '#dc2626', 'S-46', '(EMERGENCY)', 'EMG')" class="lib-item text-left px-2.5 py-1.5 rounded-lg hover:bg-slate-100 font-medium flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-red-600"></span> Tombol Emergency</button>
+                            </div>
+                        </div>
+
+                        <!-- Kategori 4B: Alat Ukur Panel -->
+                        <div class="lib-section">
+                            <div class="px-2 py-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-400 bg-slate-50 rounded-md mb-1">Alat Ukur Panel (Metering)</div>
+                            <div class="grid grid-cols-2 gap-1">
+                                <button onclick="addDeviceComponent('voltmeter')" class="lib-item text-left px-2.5 py-1.5 rounded-lg hover:bg-slate-100 font-medium flex items-center gap-1.5"><span class="w-4 h-4 rounded bg-slate-800 text-white text-[9px] font-bold flex items-center justify-center">V</span> Volt Meter</button>
+                                <button onclick="addDeviceComponent('amperemeter')" class="lib-item text-left px-2.5 py-1.5 rounded-lg hover:bg-slate-100 font-medium flex items-center gap-1.5"><span class="w-4 h-4 rounded bg-slate-800 text-white text-[9px] font-bold flex items-center justify-center">A</span> Ampere Meter</button>
+                                <button onclick="addDeviceComponent('freqmeter')" class="lib-item text-left px-2.5 py-1.5 rounded-lg hover:bg-slate-100 font-medium flex items-center gap-1.5"><span class="w-4 h-4 rounded bg-slate-800 text-white text-[8px] font-bold flex items-center justify-center">Hz</span> Frekuensi Meter</button>
+                                <button onclick="addDeviceComponent('wattmeter')" class="lib-item text-left px-2.5 py-1.5 rounded-lg hover:bg-slate-100 font-medium flex items-center gap-1.5"><span class="w-4 h-4 rounded bg-slate-800 text-white text-[9px] font-bold flex items-center justify-center">W</span> Watt Meter</button>
                             </div>
                         </div>
 
                         <!-- Kategori 4C: Trafo Instrumen & Busbar -->
-                        <div>
+                        <div class="lib-section">
                             <div class="px-2 py-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-400 bg-slate-50 rounded-md mb-1">Trafo Instrumen & Busbar (Atur Lebar/Panjang)</div>
                             <div class="grid grid-cols-2 gap-1">
-                                <button onclick="addDeviceComponent('ct')" class="text-left px-2.5 py-1.5 rounded-lg hover:bg-slate-100 font-medium flex items-center gap-1.5"><span>🍩</span> Trafo Arus (CT)</button>
-                                <button onclick="addDeviceComponent('pt')" class="text-left px-2.5 py-1.5 rounded-lg hover:bg-slate-100 font-medium flex items-center gap-1.5"><span>🔌</span> Trafo Tegangan (PT)</button>
-                                <button onclick="addStructuralComponent('busbar', 'horizontal')" class="text-left px-2.5 py-1.5 rounded-lg hover:bg-orange-50 text-orange-900 font-semibold border border-orange-200 flex items-center gap-1.5"><span>🟧</span> Busbar Horisontal</button>
-                                <button onclick="addStructuralComponent('busbar', 'vertical')" class="text-left px-2.5 py-1.5 rounded-lg hover:bg-orange-50 text-orange-900 font-semibold border border-orange-200 flex items-center gap-1.5"><span>🟧</span> Busbar Vertikal</button>
+                                <button onclick="addDeviceComponent('ct')" class="lib-item text-left px-2.5 py-1.5 rounded-lg hover:bg-slate-100 font-medium flex items-center gap-1.5"><span>🍩</span> Trafo Arus (CT)</button>
+                                <button onclick="addDeviceComponent('pt')" class="lib-item text-left px-2.5 py-1.5 rounded-lg hover:bg-slate-100 font-medium flex items-center gap-1.5"><span>🔌</span> Trafo Tegangan (PT)</button>
+                                <button onclick="addStructuralComponent('busbar', 'horizontal')" class="lib-item text-left px-2.5 py-1.5 rounded-lg hover:bg-orange-50 text-orange-900 font-semibold border border-orange-200 flex items-center gap-1.5"><span>🟧</span> Busbar Horisontal</button>
+                                <button onclick="addStructuralComponent('busbar', 'vertical')" class="lib-item text-left px-2.5 py-1.5 rounded-lg hover:bg-orange-50 text-orange-900 font-semibold border border-orange-200 flex items-center gap-1.5"><span>🟧</span> Busbar Vertikal</button>
                             </div>
                         </div>
 
                         <!-- Kategori 5: Terminal Blok -->
-                        <div>
+                        <div class="lib-section">
                             <div class="px-2 py-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-400 bg-slate-50 rounded-md mb-1">Terminal Blok (Satuan, Duaan, dst.)</div>
                             <div class="grid grid-cols-3 gap-1">
-                                <button onclick="addNewTerminalBlock(1)" class="text-center px-2 py-1.5 rounded-lg hover:bg-indigo-50 text-indigo-800 font-semibold border border-slate-200">1 Pin (Satuan)</button>
-                                <button onclick="addNewTerminalBlock(2)" class="text-center px-2 py-1.5 rounded-lg hover:bg-indigo-50 text-indigo-800 font-semibold border border-slate-200">2 Pin (Duaan)</button>
-                                <button onclick="addNewTerminalBlock(3)" class="text-center px-2 py-1.5 rounded-lg hover:bg-indigo-50 text-indigo-800 font-semibold border border-slate-200">3 Pin (Tigaan)</button>
-                                <button onclick="addNewTerminalBlock(4)" class="text-center px-2 py-1.5 rounded-lg hover:bg-indigo-50 text-indigo-800 font-semibold border border-slate-200">4 Pin (Empatan)</button>
-                                <button onclick="addNewTerminalBlock(6)" class="text-center px-2 py-1.5 rounded-lg hover:bg-indigo-50 text-indigo-800 font-semibold border border-slate-200">6 Pin</button>
-                                <button onclick="addNewTerminalBlock(8)" class="text-center px-2 py-1.5 rounded-lg hover:bg-indigo-50 text-indigo-800 font-semibold border border-slate-200">8 Pin</button>
+                                <button onclick="addNewTerminalBlock(1)" class="lib-item text-center px-2 py-1.5 rounded-lg hover:bg-indigo-50 text-indigo-800 font-semibold border border-slate-200">1 Pin (Satuan)</button>
+                                <button onclick="addNewTerminalBlock(2)" class="lib-item text-center px-2 py-1.5 rounded-lg hover:bg-indigo-50 text-indigo-800 font-semibold border border-slate-200">2 Pin (Duaan)</button>
+                                <button onclick="addNewTerminalBlock(3)" class="lib-item text-center px-2 py-1.5 rounded-lg hover:bg-indigo-50 text-indigo-800 font-semibold border border-slate-200">3 Pin (Tigaan)</button>
+                                <button onclick="addNewTerminalBlock(4)" class="lib-item text-center px-2 py-1.5 rounded-lg hover:bg-indigo-50 text-indigo-800 font-semibold border border-slate-200">4 Pin (Empatan)</button>
+                                <button onclick="addNewTerminalBlock(6)" class="lib-item text-center px-2 py-1.5 rounded-lg hover:bg-indigo-50 text-indigo-800 font-semibold border border-slate-200">6 Pin</button>
+                                <button onclick="addNewTerminalBlock(8)" class="lib-item text-center px-2 py-1.5 rounded-lg hover:bg-indigo-50 text-indigo-800 font-semibold border border-slate-200">8 Pin</button>
                             </div>
                         </div>
 
                         <!-- Kategori 6: Kabel Warna -->
-                        <div>
+                        <div class="lib-section">
                             <div class="px-2 py-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-400 bg-slate-50 rounded-md mb-1">Kabel Warna (Lurus, Lengkung, Siku)</div>
                             <div class="grid grid-cols-3 gap-1">
-                                <button onclick="addNewWirePreset('straight', '#dc2626')" class="text-center px-2 py-1.5 rounded-lg bg-cyan-50 hover:bg-cyan-100 text-cyan-900 font-semibold border border-cyan-200">╱ Lurus</button>
-                                <button onclick="addNewWirePreset('curved', '#2563eb')" class="text-center px-2 py-1.5 rounded-lg bg-cyan-50 hover:bg-cyan-100 text-cyan-900 font-semibold border border-cyan-200">〰️ Lengkung</button>
-                                <button onclick="addNewWirePreset('ortho', '#1e293b')" class="text-center px-2 py-1.5 rounded-lg bg-cyan-50 hover:bg-cyan-100 text-cyan-900 font-semibold border border-cyan-200">└┐ Siku 90°</button>
+                                <button onclick="addNewWirePreset('straight', '#dc2626')" class="lib-item text-center px-2 py-1.5 rounded-lg bg-cyan-50 hover:bg-cyan-100 text-cyan-900 font-semibold border border-cyan-200">╱ Lurus</button>
+                                <button onclick="addNewWirePreset('curved', '#2563eb')" class="lib-item text-center px-2 py-1.5 rounded-lg bg-cyan-50 hover:bg-cyan-100 text-cyan-900 font-semibold border border-cyan-200">〰️ Lengkung</button>
+                                <button onclick="addNewWirePreset('ortho', '#1e293b')" class="lib-item text-center px-2 py-1.5 rounded-lg bg-cyan-50 hover:bg-cyan-100 text-cyan-900 font-semibold border border-cyan-200">└┐ Siku 90°</button>
                             </div>
                         </div>
 
                         <!-- Kategori 7: Garis Ukuran / Dimensi Teknik -->
-                        <div>
+                        <div class="lib-section">
                             <div class="px-2 py-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-400 bg-slate-50 rounded-md mb-1">Garis Panah Ukuran / Dimensi Teknik</div>
                             <div class="grid grid-cols-2 gap-1">
-                                <button onclick="addNewDimensionPreset('horizontal')" class="text-left px-2.5 py-2 rounded-lg bg-violet-50 hover:bg-violet-100 text-violet-900 font-semibold border border-violet-200 flex items-center gap-1.5"><span>↔️</span> Ukuran Horisontal</button>
-                                <button onclick="addNewDimensionPreset('vertical')" class="text-left px-2.5 py-2 rounded-lg bg-violet-50 hover:bg-violet-100 text-violet-900 font-semibold border border-violet-200 flex items-center gap-1.5"><span>↕️</span> Ukuran Vertikal</button>
+                                <button onclick="addNewDimensionPreset('horizontal')" class="lib-item text-left px-2.5 py-2 rounded-lg bg-violet-50 hover:bg-violet-100 text-violet-900 font-semibold border border-violet-200 flex items-center gap-1.5"><span>↔️</span> Ukuran Horisontal</button>
+                                <button onclick="addNewDimensionPreset('vertical')" class="lib-item text-left px-2.5 py-2 rounded-lg bg-violet-50 hover:bg-violet-100 text-violet-900 font-semibold border border-violet-200 flex items-center gap-1.5"><span>↕️</span> Ukuran Vertikal</button>
                             </div>
                         </div>
                     </div>
@@ -208,6 +271,12 @@
                 <button id="dimToolBtn" onclick="toggleDimDrawingMode()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-violet-600 hover:bg-violet-500 text-white transition shadow-sm" title="Klik lalu tarik di kanvas untuk membuat garis panah ukuran (Horisontal/Vertikal)">
                     <span>📏</span>
                     <span class="hidden sm:inline">Ukuran</span>
+                </button>
+
+                <!-- Tombol Daftar Komponen (BOM) -->
+                <button onclick="openBomModal()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 transition shadow-sm" title="Lihat & Unduh Daftar Komponen (Bill of Materials)">
+                    <span>📋</span>
+                    <span class="hidden md:inline">BOM</span>
                 </button>
 
                 <!-- Dropdown Tampilan & Panel (Warna Panel, Kosongkan, Snap, Simetri) -->
@@ -534,42 +603,32 @@
                 <!-- Pengaturan Posisi & Geser Presisi (X, Y) -->
                 <div class="bg-blue-50/60 p-3 rounded-xl border border-blue-200 space-y-2">
                     <div class="flex items-center justify-between">
-                        <span class="text-xs font-bold text-blue-950">Posisi Komponen (Geser Bebas)</span>
+                        <span class="text-xs font-bold text-blue-950">Posisi & Perataan</span>
                         <span id="inspectorCoordText" class="mono text-[11px] font-bold text-blue-700">X: 0, Y: 0</span>
                     </div>
-                    <div class="grid grid-cols-4 gap-1.5">
-                        <button type="button" onclick="nudgeSelectedComponent(-5, 0)" class="py-1.5 rounded-lg text-xs font-bold bg-white hover:bg-blue-100 border border-blue-200 text-slate-800" title="Geser Kiri">◀ Kiri</button>
-                        <button type="button" onclick="nudgeSelectedComponent(5, 0)" class="py-1.5 rounded-lg text-xs font-bold bg-white hover:bg-blue-100 border border-blue-200 text-slate-800" title="Geser Kanan">Kanan ▶</button>
-                        <button type="button" onclick="nudgeSelectedComponent(0, -5)" class="py-1.5 rounded-lg text-xs font-bold bg-white hover:bg-blue-100 border border-blue-200 text-slate-800" title="Geser Atas">▲ Atas</button>
-                        <button type="button" onclick="nudgeSelectedComponent(0, 5)" class="py-1.5 rounded-lg text-xs font-bold bg-white hover:bg-blue-100 border border-blue-200 text-slate-800" title="Geser Bawah">Bawah ▼</button>
-                    </div>
-                </div>
-
-                <!-- Kartu Aksi Cepat -->
-                <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-2">
-                    <span class="text-xs font-bold text-slate-800 block">Penyimpanan & Cetak Cepat</span>
-                    <div class="grid grid-cols-2 gap-2">
-                        <button type="button" onclick="saveToLocalStorage()" class="py-2 px-3 rounded-lg text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white transition">
-                            💾 Simpan Desain
-                        </button>
-                        <button type="button" onclick="printPanelView('both')" class="py-2 px-3 rounded-lg text-xs font-bold bg-teal-600 hover:bg-teal-500 text-white transition">
-                            🖨️ Cetak Lengkap
-                        </button>
-                    </div>
                     <div class="grid grid-cols-2 gap-1.5">
-                        <button type="button" onclick="printPanelView('door')" class="py-1.5 px-2 rounded-lg text-[11px] font-semibold bg-white hover:bg-blue-50 text-blue-800 border border-slate-300 transition">
-                            🚪 Cetak Pintu Saja
-                        </button>
-                        <button type="button" onclick="printPanelView('inner')" class="py-1.5 px-2 rounded-lg text-[11px] font-semibold bg-white hover:bg-indigo-50 text-indigo-800 border border-slate-300 transition">
-                            ⚡ Cetak Dalam Saja
-                        </button>
+                        <label class="flex items-center justify-between bg-white px-2 py-1 rounded-lg border border-blue-200 text-[11px] font-semibold text-slate-600">
+                            <span>X:</span>
+                            <input id="compCoordXInput" type="number" step="5" oninput="setSelectedCoord('x', this.value)" class="mono w-16 text-right font-bold text-slate-900 focus:outline-none">
+                        </label>
+                        <label class="flex items-center justify-between bg-white px-2 py-1 rounded-lg border border-blue-200 text-[11px] font-semibold text-slate-600">
+                            <span>Y:</span>
+                            <input id="compCoordYInput" type="number" step="5" oninput="setSelectedCoord('y', this.value)" class="mono w-16 text-right font-bold text-slate-900 focus:outline-none">
+                        </label>
+                    </div>
+                    <div class="grid grid-cols-4 gap-1.5">
+                        <button type="button" onclick="nudgeSelectedComponent(-5, 0)" class="py-1.5 rounded-lg text-xs font-bold bg-white hover:bg-blue-100 border border-blue-200 text-slate-800" title="Geser Kiri">◀</button>
+                        <button type="button" onclick="nudgeSelectedComponent(5, 0)" class="py-1.5 rounded-lg text-xs font-bold bg-white hover:bg-blue-100 border border-blue-200 text-slate-800" title="Geser Kanan">▶</button>
+                        <button type="button" onclick="nudgeSelectedComponent(0, -5)" class="py-1.5 rounded-lg text-xs font-bold bg-white hover:bg-blue-100 border border-blue-200 text-slate-800" title="Geser Atas">▲</button>
+                        <button type="button" onclick="nudgeSelectedComponent(0, 5)" class="py-1.5 rounded-lg text-xs font-bold bg-white hover:bg-blue-100 border border-blue-200 text-slate-800" title="Geser Bawah">▼</button>
+                    </div>
+                    <div class="grid grid-cols-3 gap-1 pt-1 border-t border-blue-200/70">
+                        <button type="button" onclick="alignSelectedInPanel('left')" class="py-1 px-1.5 rounded text-[10px] font-semibold bg-white hover:bg-blue-100 border border-blue-200 text-slate-700">⇤ Rata Kiri</button>
+                        <button type="button" onclick="alignSelectedInPanel('center')" class="py-1 px-1.5 rounded text-[10px] font-semibold bg-white hover:bg-blue-100 border border-blue-200 text-slate-700">↔ Tengah</button>
+                        <button type="button" onclick="alignSelectedInPanel('right')" class="py-1 px-1.5 rounded text-[10px] font-semibold bg-white hover:bg-blue-100 border border-blue-200 text-slate-700">Rata Kanan ⇥</button>
                     </div>
                 </div>
 
-                <!-- Ringkasan Susunan 13 Terminal -->
-                <div class="bg-indigo-50/70 p-3 rounded-xl border border-indigo-200 space-y-1.5">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-bold text-indigo-950">Ringkasan Terminal Blok</span>
                 <!-- Pengaturan Panjang & Orientasi (Khusus Rel Omega, Duk Kabel & Busbar) -->
                 <div id="structureLengthSection" class="hidden bg-amber-50/80 p-3 rounded-xl border border-amber-200 space-y-2.5">
                     <div class="flex items-center justify-between">
@@ -893,15 +952,16 @@
                         <input id="dimColorInput" type="color" oninput="setDimColor(this.value)" class="w-14 h-6 rounded cursor-pointer border border-slate-300 bg-white">
                     </div>
                     <div class="grid grid-cols-5 gap-1.5">
-                        <button type="button" onclick="setDimColor('#0f172a')" class="h-6 rounded-md border border-slate-300" style="background:#0f172a" title="Hitam Teknik"></button>
-                        <button type="button" onclick="setDimColor('#dc2626')" class="h-6 rounded-md border border-slate-300" style="background:#dc2626" title="Merah"></button>
-                        <button type="button" onclick="setDimColor('#2563eb')" class="h-6 rounded-md border border-slate-300" style="background:#2563eb" title="Biru CAD"></button>
-                        <button type="button" onclick="setDimColor('#16a34a')" class="h-6 rounded-md border border-slate-300" style="background:#16a34a" title="Hijau"></button>
-                        <button type="button" onclick="setDimColor('#7c3aed')" class="h-6 rounded-md border border-slate-300" style="background:#7c3aed" title="Ungu"></button>
+                        <button type="button" onclick="setDimColor('#0f172a')" class="h-6 rounded border border-slate-300" style="background:#0f172a" title="Hitam Teknik"></button>
+                        <button type="button" onclick="setDimColor('#2563eb')" class="h-6 rounded border border-slate-300" style="background:#2563eb" title="Biru"></button>
+                        <button type="button" onclick="setDimColor('#dc2626')" class="h-6 rounded border border-slate-300" style="background:#dc2626" title="Merah"></button>
+                        <button type="button" onclick="setDimColor('#16a34a')" class="h-6 rounded border border-slate-300" style="background:#16a34a" title="Hijau"></button>
+                        <button type="button" onclick="setDimColor('#7c3aed')" class="h-6 rounded border border-slate-300" style="background:#7c3aed" title="Ungu"></button>
                     </div>
                 </div>
 
-                <div class="grid grid-cols-2 gap-2 pt-2 border-t border-slate-200">
+                <!-- Duplikat & Hapus Garis Ukuran -->
+                <div class="grid grid-cols-2 gap-2 pt-1">
                     <button type="button" onclick="duplicateSelectedDim()" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-white transition">
                         ⧉ Duplikat Ukuran
                     </button>
@@ -913,9 +973,32 @@
         </aside>
     </main>
 
-    <!-- Toast Notifikasi -->
-    <div id="toast" class="fixed bottom-14 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-xl opacity-0 pointer-events-none transition-opacity duration-300 z-50">
-        Notifikasi
+    <!-- Notifikasi Toast Mengambang -->
+    <div id="toast" class="fixed bottom-14 left-1/2 -translate-x-1/2 bg-slate-900/95 text-white text-xs font-medium px-4 py-2 rounded-full shadow-lg pointer-events-none opacity-0 transition-opacity duration-200 z-50 border border-slate-700"></div>
+
+    <!-- Modal Daftar Komponen (Bill of Materials / BOM) -->
+    <div id="bomModal" class="hidden fixed inset-0 bg-slate-900/55 backdrop-blur-xs flex items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-5 shadow-2xl border border-slate-200 space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-base font-bold">📋</div>
+                    <div>
+                        <h3 class="text-sm font-bold text-slate-900">Daftar Kebutuhan Komponen (BOM)</h3>
+                        <p class="text-[11px] text-slate-500">Rekap otomatis seluruh komponen terpasang di panel</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeBomModal()" class="text-slate-400 hover:text-slate-700 px-2 py-1 rounded-lg hover:bg-slate-100 text-xs font-bold">✕</button>
+            </div>
+            <div id="bomTableContainer" class="max-h-72 overflow-y-auto border border-slate-200 rounded-xl"></div>
+            <div class="flex items-center justify-between pt-1">
+                <button type="button" onclick="exportBomCSV()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white transition">
+                    📥 Unduh CSV (Excel)
+                </button>
+                <button type="button" onclick="closeBomModal()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+                    Tutup
+                </button>
+            </div>
+        </div>
     </div>
 
     <!-- Modal Konfirmasi Kosongkan Panel -->
@@ -1603,105 +1686,107 @@
                 g.appendChild(createSvgEl('rect', { x: 0, y: 58, width: 68, height: 5, rx: 1, fill: '#334155' }));
             }
 
-            // 4. MCB 3 FASA (Q1)
-            else if (comp.type === 'mcb3') {
-                g.appendChild(createSvgEl('rect', { x: -4, y: -22, width: 74, height: 120, rx: 4, fill: 'none', stroke: '#3b82f6', 'stroke-width': 1.5, 'stroke-dasharray': '3,2', opacity: 0, class: 'hover-ring' }));
-                for (let i = 0; i < 3; i++) {
-                    const px = i * 22;
-                    g.appendChild(createSvgEl('line', { x1: px + 11, y1: -20, x2: px + 11, y2: 0, stroke: '#0f172a', 'stroke-width': 2.2 }));
-                    g.appendChild(createSvgEl('line', { x1: px + 11, y1: 76, x2: px + 11, y2: 96, stroke: '#0f172a', 'stroke-width': 2.2 }));
-                    g.appendChild(createSvgEl('rect', { x: px, y: 0, width: 22, height: 76, rx: 1.5, fill: '#f8fafc', stroke: '#1e293b', 'stroke-width': 1.3 }));
-                    g.appendChild(createSvgEl('circle', { cx: px + 11, cy: 8, r: 3.5, fill: '#94a3b8', stroke: '#334155', 'stroke-width': 1 }));
-                    g.appendChild(createSvgEl('circle', { cx: px + 11, cy: 68, r: 3.5, fill: '#94a3b8', stroke: '#334155', 'stroke-width': 1 }));
-                    g.appendChild(createSvgEl('rect', { x: px + 5, y: 24, width: 12, height: 6, rx: 1, fill: '#16a34a' }));
-                }
-                g.appendChild(createSvgEl('rect', { x: 3, y: 34, width: 60, height: 8, rx: 1.5, fill: '#0f172a' }));
-                g.appendChild(createSvgEl('line', { x1: 12, y1: 18, x2: 32, y2: 18, stroke: '#dc2626', 'stroke-width': 2 }));
+            // 3. SELECTOR SWITCH (S-40, SELECTOR VOLTMETER & AMPEREMETER)
+            else if (comp.type === 'selector' || comp.type === 'selector_volt' || comp.type === 'selector_amp') {
+                const isVoltSel = comp.type === 'selector_volt';
+                const isAmpSel = comp.type === 'selector_amp';
+                g.appendChild(createSvgEl('rect', { x: -30, y: -30, width: 60, height: 60, rx: 6, fill: 'transparent', stroke: '#3b82f6', 'stroke-width': 1.5, 'stroke-dasharray': '3,2', opacity: 0, class: 'hover-ring' }));
+                g.appendChild(createSvgEl('rect', { x: -26, y: -26, width: 52, height: 52, rx: 4, fill: '#cbd5e1', stroke: '#0f172a', 'stroke-width': 1.8, filter: 'url(#dropShadow)' }));
 
-                if (comp.leaderX !== undefined) {
-                    g.appendChild(createSvgEl('line', { x1: 0, y1: comp.leaderY, x2: comp.leaderX, y2: comp.leaderY, stroke: '#1e293b', 'stroke-width': 1.3 }));
-                    const lbl = createSvgEl('text', { x: comp.leaderX - 6, y: comp.leaderY - 2, 'text-anchor': 'end', 'font-size': 13, 'font-weight': 800, fill: '#0f172a' });
-                    lbl.textContent = comp.label;
-                    const sub = createSvgEl('text', { x: comp.leaderX - 6, y: comp.leaderY + 11, 'text-anchor': 'end', 'font-size': 10, 'font-weight': 600, fill: '#1e293b' });
-                    sub.textContent = comp.sub1;
-                    g.appendChild(lbl);
-                    g.appendChild(sub);
-                } else {
-                    const lbl = createSvgEl('text', { x: 33, y: -25, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 800, fill: '#0f172a' });
-                    lbl.textContent = comp.label;
-                    g.appendChild(lbl);
-                }
-            }
+                const leftTxt = isVoltSel ? 'RS' : isAmpSel ? 'L1' : 'I';
+                const topTxt = '0';
+                const rightTxt = isVoltSel ? 'TR' : isAmpSel ? 'L3' : 'AUTO';
 
-            // 5. SMART RELAY
-            else if (comp.type === 'smart_relay') {
-                g.appendChild(createSvgEl('rect', { x: -4, y: -18, width: 84, height: 102, rx: 4, fill: 'none', stroke: '#3b82f6', 'stroke-width': 1.5, 'stroke-dasharray': '3,2', opacity: 0, class: 'hover-ring' }));
-                const lbl = createSvgEl('text', { x: 38, y: -7, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 800, fill: '#0f172a' });
+                const tI = createSvgEl('text', { x: -16, y: -14, 'text-anchor': 'middle', 'font-size': 7.5, 'font-weight': 800, fill: '#0f172a' });
+                tI.textContent = leftTxt;
+                const t0 = createSvgEl('text', { x: 0, y: -15, 'text-anchor': 'middle', 'font-size': 8.5, 'font-weight': 800, fill: '#0f172a' });
+                t0.textContent = topTxt;
+                const tA = createSvgEl('text', { x: 16, y: -14, 'text-anchor': 'middle', 'font-size': 7.2, 'font-weight': 800, fill: '#0f172a' });
+                tA.textContent = rightTxt;
+                g.appendChild(tI);
+                g.appendChild(t0);
+                g.appendChild(tA);
+
+                g.appendChild(createSvgEl('circle', { cx: 0, cy: 3, r: 16, fill: '#334155', stroke: '#0f172a', 'stroke-width': 1.5 }));
+                const knob = createSvgEl('g', { transform: `translate(0, 3) rotate(${comp.angle || 0})` });
+                knob.appendChild(createSvgEl('rect', { x: -4, y: -15, width: 8, height: 30, rx: 2, fill: '#0f172a', stroke: '#94a3b8', 'stroke-width': 0.8 }));
+                knob.appendChild(createSvgEl('line', { x1: 0, y1: -14, x2: 0, y2: -4, stroke: '#f8fafc', 'stroke-width': 1.5 }));
+                g.appendChild(knob);
+
+                const lbl = createSvgEl('text', { x: 0, y: 41, 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': 800, fill: '#0f172a' });
                 lbl.textContent = comp.label;
                 g.appendChild(lbl);
-
-                g.appendChild(createSvgEl('rect', { x: 0, y: 0, width: 76, height: 76, rx: 3, fill: '#e2e8f0', stroke: '#1e293b', 'stroke-width': 1.5 }));
-                g.appendChild(createSvgEl('rect', { x: 4, y: 4, width: 68, height: 10, fill: '#cbd5e1', stroke: '#64748b', 'stroke-width': 0.8 }));
-                g.appendChild(createSvgEl('rect', { x: 4, y: 62, width: 68, height: 10, fill: '#cbd5e1', stroke: '#64748b', 'stroke-width': 0.8 }));
-                for (let i = 0; i < 6; i++) {
-                    g.appendChild(createSvgEl('circle', { cx: 10 + i * 11, cy: 9, r: 2, fill: '#475569' }));
-                    g.appendChild(createSvgEl('circle', { cx: 10 + i * 11, cy: 67, r: 2, fill: '#475569' }));
-                }
-                g.appendChild(createSvgEl('rect', { x: 9, y: 20, width: 32, height: 24, rx: 2, fill: '#a3b18a', stroke: '#334155', 'stroke-width': 1.2 }));
-                g.appendChild(createSvgEl('polygon', { points: '55,21 51,26 59,26', fill: '#334155' }));
-                g.appendChild(createSvgEl('polygon', { points: '55,43 51,38 59,38', fill: '#334155' }));
-                g.appendChild(createSvgEl('polygon', { points: '46,32 51,28 51,36', fill: '#334155' }));
-                g.appendChild(createSvgEl('polygon', { points: '64,32 59,28 59,36', fill: '#334155' }));
-                g.appendChild(createSvgEl('rect', { x: 48, y: 49, width: 9, height: 6, rx: 1, fill: '#eab308', stroke: '#334155', 'stroke-width': 0.7 }));
-                g.appendChild(createSvgEl('rect', { x: 60, y: 49, width: 9, height: 6, rx: 1, fill: '#64748b', stroke: '#334155', 'stroke-width': 0.7 }));
-            }
-
-            // 6. MCB 1 FASA (F1)
-            else if (comp.type === 'mcb1') {
-                g.appendChild(createSvgEl('rect', { x: -4, y: -22, width: 32, height: 120, rx: 4, fill: 'none', stroke: '#3b82f6', 'stroke-width': 1.5, 'stroke-dasharray': '3,2', opacity: 0, class: 'hover-ring' }));
-                g.appendChild(createSvgEl('line', { x1: 12, y1: -20, x2: 12, y2: 0, stroke: '#0f172a', 'stroke-width': 2.2 }));
-                g.appendChild(createSvgEl('line', { x1: 12, y1: 76, x2: 12, y2: 96, stroke: '#0f172a', 'stroke-width': 2.2 }));
-                g.appendChild(createSvgEl('rect', { x: 0, y: 0, width: 24, height: 76, rx: 1.5, fill: '#f8fafc', stroke: '#1e293b', 'stroke-width': 1.4 }));
-                g.appendChild(createSvgEl('circle', { cx: 12, cy: 8, r: 3.8, fill: '#94a3b8', stroke: '#334155', 'stroke-width': 1 }));
-                g.appendChild(createSvgEl('circle', { cx: 12, cy: 68, r: 3.8, fill: '#94a3b8', stroke: '#334155', 'stroke-width': 1 }));
-                g.appendChild(createSvgEl('rect', { x: 6, y: 24, width: 12, height: 6, rx: 1, fill: '#16a34a' }));
-                g.appendChild(createSvgEl('rect', { x: 4, y: 34, width: 16, height: 8, rx: 1.5, fill: '#0f172a' }));
-                g.appendChild(createSvgEl('line', { x1: 8, y1: 17, x2: 16, y2: 17, stroke: '#dc2626', 'stroke-width': 2 }));
-
-                if (comp.leaderX !== undefined) {
-                    g.appendChild(createSvgEl('line', { x1: 24, y1: comp.leaderY, x2: comp.leaderX, y2: comp.leaderY, stroke: '#1e293b', 'stroke-width': 1.3 }));
-                    const lbl = createSvgEl('text', { x: comp.leaderX + 6, y: comp.leaderY - 2, 'text-anchor': 'start', 'font-size': 13, 'font-weight': 800, fill: '#0f172a' });
-                    lbl.textContent = comp.label;
-                    const sub = createSvgEl('text', { x: comp.leaderX + 6, y: comp.leaderY + 11, 'text-anchor': 'start', 'font-size': 10, 'font-weight': 600, fill: '#1e293b' });
-                    sub.textContent = comp.sub1;
-                    g.appendChild(lbl);
-                    g.appendChild(sub);
-                } else {
-                    const lbl = createSvgEl('text', { x: 12, y: -25, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 800, fill: '#0f172a' });
-                    lbl.textContent = comp.label;
-                    g.appendChild(lbl);
+                if (comp.sub1) {
+                    const s1 = createSvgEl('text', { x: 0, y: 54, 'text-anchor': 'middle', 'font-size': 10, 'font-weight': 600, fill: '#1e293b' });
+                    s1.textContent = comp.sub1;
+                    g.appendChild(s1);
                 }
             }
 
-            // 6B. ELCB 1 FASA (2 POLE + TOMBOL TEST)
-            else if (comp.type === 'elcb1') {
-                g.appendChild(createSvgEl('rect', { x: -4, y: -22, width: 52, height: 120, rx: 4, fill: 'none', stroke: '#3b82f6', 'stroke-width': 1.5, 'stroke-dasharray': '3,2', opacity: 0, class: 'hover-ring' }));
-                for (let i = 0; i < 2; i++) {
-                    const px = i * 22;
-                    g.appendChild(createSvgEl('line', { x1: px + 11, y1: -20, x2: px + 11, y2: 0, stroke: '#0f172a', 'stroke-width': 2.2 }));
-                    g.appendChild(createSvgEl('line', { x1: px + 11, y1: 76, x2: px + 11, y2: 96, stroke: '#0f172a', 'stroke-width': 2.2 }));
-                    g.appendChild(createSvgEl('rect', { x: px, y: 0, width: 22, height: 76, rx: 1.5, fill: '#f8fafc', stroke: '#1e293b', 'stroke-width': 1.3 }));
-                    g.appendChild(createSvgEl('circle', { cx: px + 11, cy: 8, r: 3.5, fill: '#94a3b8', stroke: '#334155', 'stroke-width': 1 }));
-                    g.appendChild(createSvgEl('circle', { cx: px + 11, cy: 68, r: 3.5, fill: '#94a3b8', stroke: '#334155', 'stroke-width': 1 }));
-                }
-                g.appendChild(createSvgEl('rect', { x: 27, y: 17, width: 12, height: 9, rx: 1.5, fill: '#eab308', stroke: '#1e293b', 'stroke-width': 0.9 }));
-                const tBtn = createSvgEl('text', { x: 33, y: 23.5, 'text-anchor': 'middle', 'font-size': 6.5, 'font-weight': 800, fill: '#0f172a' });
-                tBtn.textContent = 'T';
-                g.appendChild(tBtn);
-                g.appendChild(createSvgEl('rect', { x: 4, y: 34, width: 36, height: 8, rx: 1.5, fill: '#0284c7' }));
+            // 3A. DIGITAL POWER METER / KWH METER & PFR CONTROLLER (96x96mm)
+            else if (comp.type === 'digital_meter' || comp.type === 'pfr_controller') {
+                const isPfr = comp.type === 'pfr_controller';
+                g.appendChild(createSvgEl('rect', { x: -36, y: -36, width: 72, height: 96, rx: 6, fill: 'transparent', stroke: '#3b82f6', 'stroke-width': 1.5, 'stroke-dasharray': '3,2', opacity: 0, class: 'hover-ring' }));
+                g.appendChild(createSvgEl('rect', { x: -32, y: -32, width: 64, height: 64, rx: 4, fill: '#1e293b', stroke: '#0f172a', 'stroke-width': 1.8, filter: 'url(#dropShadow)' }));
+                g.appendChild(createSvgEl('rect', { x: -24, y: -24, width: 48, height: 34, rx: 2, fill: isPfr ? '#064e3b' : '#0f172a', stroke: '#475569', 'stroke-width': 1 }));
 
-                const lbl = createSvgEl('text', { x: 22, y: -25, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 800, fill: '#0f172a' });
-                lbl.textContent = comp.label || 'ELCB 1P';
+                const d1 = createSvgEl('text', { x: 0, y: -12, 'text-anchor': 'middle', 'font-size': 8.5, 'font-weight': 800, fill: isPfr ? '#34d399' : '#38bdf8' });
+                d1.textContent = isPfr ? 'COS 0.99' : '380.2 V';
+                const d2 = createSvgEl('text', { x: 0, y: -1, 'text-anchor': 'middle', 'font-size': 7.5, 'font-weight': 700, fill: '#fbbf24' });
+                d2.textContent = isPfr ? 'STEP 1..6' : '24.5 A 50Hz';
+                g.appendChild(d1);
+                g.appendChild(d2);
+
+                // Tombol navigasi bawah layar
+                [-14, -5, 5, 14].forEach(bx => {
+                    g.appendChild(createSvgEl('rect', { x: bx - 3, y: 15, width: 6, height: 6, rx: 1, fill: '#64748b' }));
+                });
+
+                const lbl = createSvgEl('text', { x: 0, y: 45, 'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': 800, fill: '#0f172a' });
+                lbl.textContent = comp.label || (isPfr ? 'PFR' : 'PM-1');
+                g.appendChild(lbl);
+                if (comp.sub1) {
+                    const s1 = createSvgEl('text', { x: 0, y: 57, 'text-anchor': 'middle', 'font-size': 9.5, 'font-weight': 600, fill: '#1e293b' });
+                    s1.textContent = comp.sub1;
+                    g.appendChild(s1);
+                }
+            }
+
+            // 3A2. BUZZER / ALARM INDIKATOR SUARA
+            else if (comp.type === 'buzzer') {
+                g.appendChild(createSvgEl('circle', { cx: 0, cy: 0, r: 25, fill: 'transparent', stroke: '#3b82f6', 'stroke-width': 1.5, 'stroke-dasharray': '3,2', opacity: 0, class: 'hover-ring' }));
+                g.appendChild(createSvgEl('circle', { cx: 0, cy: 0, r: 20, fill: '#1e293b', stroke: '#0f172a', 'stroke-width': 1.6, filter: 'url(#dropShadow)' }));
+                g.appendChild(createSvgEl('circle', { cx: 0, cy: 0, r: 14, fill: '#dc2626', stroke: '#7f1d1d', 'stroke-width': 1 }));
+                // Kisi-kisi lubang suara buzzer
+                for (let r = 4; r <= 11; r += 3.5) {
+                    g.appendChild(createSvgEl('circle', { cx: 0, cy: 0, r, fill: 'none', stroke: '#1e293b', 'stroke-width': 1, 'stroke-dasharray': '2,2' }));
+                }
+                const lbl = createSvgEl('text', { x: 0, y: 34, 'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': 800, fill: '#0f172a' });
+                lbl.textContent = comp.label || 'BZ-1';
+                g.appendChild(lbl);
+                if (comp.sub1) {
+                    const s1 = createSvgEl('text', { x: 0, y: 46, 'text-anchor': 'middle', 'font-size': 9.5, 'font-weight': 600, fill: '#1e293b' });
+                    s1.textContent = comp.sub1;
+                    g.appendChild(s1);
+                }
+            }
+
+            // 3A3. EXHAUST FAN + FILTER PANEL
+            else if (comp.type === 'exhaust_fan') {
+                g.appendChild(createSvgEl('rect', { x: -38, y: -38, width: 76, height: 96, rx: 6, fill: 'transparent', stroke: '#3b82f6', 'stroke-width': 1.5, 'stroke-dasharray': '3,2', opacity: 0, class: 'hover-ring' }));
+                g.appendChild(createSvgEl('rect', { x: -34, y: -34, width: 68, height: 68, rx: 4, fill: '#cbd5e1', stroke: '#334155', 'stroke-width': 1.6, filter: 'url(#dropShadow)' }));
+                g.appendChild(createSvgEl('circle', { cx: 0, cy: 0, r: 24, fill: '#475569', stroke: '#1e293b', 'stroke-width': 1 }));
+                // Baling-baling kipas
+                [0, 72, 144, 216, 288].forEach(deg => {
+                    g.appendChild(createSvgEl('ellipse', { cx: 0, cy: -11, rx: 4, ry: 9, fill: '#94a3b8', transform: `rotate(${deg})` }));
+                });
+                g.appendChild(createSvgEl('circle', { cx: 0, cy: 0, r: 6, fill: '#1e293b' }));
+                // Kisi-kisi filter louver horizontal
+                for (let ly = -28; ly <= 28; ly += 8) {
+                    g.appendChild(createSvgEl('line', { x1: -30, y1: ly, x2: 30, y2: ly, stroke: '#64748b', 'stroke-width': 1.6 }));
+                }
+                const lbl = createSvgEl('text', { x: 0, y: 46, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 800, fill: '#0f172a' });
+                lbl.textContent = comp.label || 'FAN-1';
                 g.appendChild(lbl);
             }
 
@@ -1780,12 +1865,11 @@
 
             // 7. KONTAKTOR + TOR (K1 / K2)
             else if (comp.type === 'contactor_tor') {
-                g.appendChild(createSvgEl('rect', { x: -4, y: -24, width: 70, height: 170, rx: 4, fill: 'none', stroke: '#3b82f6', 'stroke-width': 1.5, 'stroke-dasharray': '3,2', opacity: 0, class: 'hover-ring' }));
+                g.appendChild(createSvgEl('rect', { x: -4, y: -24, width: 70, height: 170, rx: 4, fill: 'transparent', stroke: '#3b82f6', 'stroke-width': 1.5, 'stroke-dasharray': '3,2', opacity: 0, class: 'hover-ring' }));
                 [14, 31, 48].forEach(wx => {
                     g.appendChild(createSvgEl('line', { x1: wx, y1: -22, x2: wx, y2: 0, stroke: '#0f172a', 'stroke-width': 2.2 }));
-                    g.appendChild(createSvgEl('line', { x1: wx, y1: 120, x2: wx, y2: 142, stroke: '#0f172a', 'stroke-width': 2.2 }));
+                    g.appendChild(createSvgEl('line', { x1: wx, y1: 120, x2: wx, y2: 144, stroke: '#0f172a', 'stroke-width': 2.2 }));
                 });
-
                 g.appendChild(createSvgEl('rect', { x: 0, y: 0, width: 62, height: 70, rx: 3, fill: '#1e293b', stroke: '#0f172a', 'stroke-width': 1.5 }));
                 g.appendChild(createSvgEl('rect', { x: 5, y: 16, width: 52, height: 38, rx: 2, fill: '#334155' }));
                 g.appendChild(createSvgEl('rect', { x: 13, y: 27, width: 11, height: 14, rx: 1, fill: '#2563eb', stroke: '#93c5fd', 'stroke-width': 0.8 }));
@@ -1794,50 +1878,324 @@
                     g.appendChild(createSvgEl('circle', { cx: 11 + s * 13, cy: 7, r: 2.3, fill: '#cbd5e1' }));
                     g.appendChild(createSvgEl('circle', { cx: 11 + s * 13, cy: 63, r: 2.3, fill: '#cbd5e1' }));
                 }
-
-                g.appendChild(createSvgEl('rect', { x: 6, y: 74, width: 50, height: 46, rx: 2, fill: '#f1f5f9', stroke: '#1e293b', 'stroke-width': 1.3 }));
-                g.appendChild(createSvgEl('rect', { x: 11, y: 80, width: 20, height: 11, fill: '#ffffff', stroke: '#64748b', 'stroke-width': 0.9 }));
-                g.appendChild(createSvgEl('circle', { cx: 38, cy: 96, r: 3.2, fill: '#2563eb' }));
-                g.appendChild(createSvgEl('circle', { cx: 47, cy: 96, r: 3.2, fill: '#dc2626' }));
-                for (let s = 0; s < 3; s++) {
-                    g.appendChild(createSvgEl('circle', { cx: 14 + s * 17, cy: 113, r: 2.5, fill: '#475569' }));
+                g.appendChild(createSvgEl('rect', { x: 4, y: 74, width: 54, height: 46, rx: 2, fill: '#f8fafc', stroke: '#1e293b', 'stroke-width': 1.3 }));
+                g.appendChild(createSvgEl('circle', { cx: 18, cy: 86, r: 4, fill: '#cbd5e1', stroke: '#475569', 'stroke-width': 1 }));
+                g.appendChild(createSvgEl('circle', { cx: 34, cy: 86, r: 3, fill: '#2563eb' }));
+                g.appendChild(createSvgEl('circle', { cx: 46, cy: 86, r: 3, fill: '#dc2626' }));
+                for (let s = 0; s < 4; s++) {
+                    g.appendChild(createSvgEl('circle', { cx: 12 + s * 12, cy: 112, r: 2.3, fill: '#94a3b8' }));
                 }
 
-                if (comp.leaderX !== undefined && comp.leaderX < 0) {
-                    g.appendChild(createSvgEl('line', { x1: 0, y1: comp.leaderY, x2: comp.leaderX, y2: comp.leaderY, stroke: '#1e293b', 'stroke-width': 1.3 }));
-                    const l1 = createSvgEl('text', { x: comp.leaderX - 6, y: comp.leaderY + 4, 'text-anchor': 'end', 'font-size': 13, 'font-weight': 800, fill: '#0f172a' });
-                    l1.textContent = comp.label;
-                    g.appendChild(l1);
+                if (comp.leaderX !== undefined) {
+                    const isLeft = comp.leaderX < 0;
+                    const startX = isLeft ? 0 : 62;
+                    g.appendChild(createSvgEl('line', { x1: startX, y1: 36, x2: comp.leaderX, y2: 36, stroke: '#1e293b', 'stroke-width': 1.3 }));
+                    const lbl = createSvgEl('text', { x: isLeft ? comp.leaderX - 6 : comp.leaderX + 6, y: 40, 'text-anchor': isLeft ? 'end' : 'start', 'font-size': 13, 'font-weight': 800, fill: '#0f172a' });
+                    lbl.textContent = comp.label;
+                    g.appendChild(lbl);
+                } else {
+                    const lbl = createSvgEl('text', { x: 31, y: -27, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 800, fill: '#0f172a' });
+                    lbl.textContent = comp.label || 'KM';
+                    g.appendChild(lbl);
+                }
 
-                    g.appendChild(createSvgEl('line', { x1: 0, y1: comp.leader2Y, x2: comp.leader2X, y2: comp.leader2Y, stroke: '#1e293b', 'stroke-width': 1.3 }));
-                    const l2 = createSvgEl('text', { x: comp.leader2X - 6, y: comp.leader2Y + 4, 'text-anchor': 'end', 'font-size': 13, 'font-weight': 800, fill: '#0f172a' });
-                    l2.textContent = comp.sub1;
-                    g.appendChild(l2);
-                } else if (comp.leaderX !== undefined) {
-                    g.appendChild(createSvgEl('line', { x1: 62, y1: comp.leaderY, x2: comp.leaderX, y2: comp.leaderY, stroke: '#1e293b', 'stroke-width': 1.3 }));
-                    const l2 = createSvgEl('text', { x: comp.leaderX + 6, y: comp.leaderY + 4, 'text-anchor': 'start', 'font-size': 13, 'font-weight': 800, fill: '#0f172a' });
-                    l2.textContent = comp.label;
-                    g.appendChild(l2);
+                if (comp.leader2X !== undefined && comp.sub1) {
+                    g.appendChild(createSvgEl('line', { x1: 4, y1: comp.leader2Y, x2: comp.leader2X, y2: comp.leader2Y, stroke: '#1e293b', 'stroke-width': 1.3 }));
+                    const s1 = createSvgEl('text', { x: comp.leader2X - 6, y: comp.leader2Y + 4, 'text-anchor': 'end', 'font-size': 12.5, 'font-weight': 800, fill: '#0f172a' });
+                    s1.textContent = comp.sub1;
+                    g.appendChild(s1);
                 }
             }
 
-            // 8. BLOK TERMINAL DINAMIS (BISA TAMBAH/KURANG PIN & EDIT NAMA SENDIRI)
+            // 4. MCB 3 FASA (Q1) & MCCB UTAMA 3 FASA
+            else if (comp.type === 'mcb3' || comp.type === 'mccb3') {
+                const isMccb = comp.type === 'mccb3';
+                const poleW = isMccb ? 28 : 22;
+                const bodyH = isMccb ? 104 : 76;
+                const totalW = poleW * 3;
+                g.appendChild(createSvgEl('rect', { x: -4, y: -22, width: totalW + 8, height: bodyH + 44, rx: 4, fill: 'transparent', stroke: '#3b82f6', 'stroke-width': 1.5, 'stroke-dasharray': '3,2', opacity: 0, class: 'hover-ring' }));
+                for (let i = 0; i < 3; i++) {
+                    const px = i * poleW;
+                    g.appendChild(createSvgEl('line', { x1: px + poleW / 2, y1: -20, x2: px + poleW / 2, y2: 0, stroke: '#0f172a', 'stroke-width': isMccb ? 3.2 : 2.2 }));
+                    g.appendChild(createSvgEl('line', { x1: px + poleW / 2, y1: bodyH, x2: px + poleW / 2, y2: bodyH + 20, stroke: '#0f172a', 'stroke-width': isMccb ? 3.2 : 2.2 }));
+                    g.appendChild(createSvgEl('rect', { x: px, y: 0, width: poleW, height: bodyH, rx: 1.5, fill: isMccb ? '#334155' : '#f8fafc', stroke: '#1e293b', 'stroke-width': 1.4 }));
+                    g.appendChild(createSvgEl('circle', { cx: px + poleW / 2, cy: 9, r: isMccb ? 4.5 : 3.5, fill: '#94a3b8', stroke: '#334155', 'stroke-width': 1 }));
+                    g.appendChild(createSvgEl('circle', { cx: px + poleW / 2, cy: bodyH - 9, r: isMccb ? 4.5 : 3.5, fill: '#94a3b8', stroke: '#334155', 'stroke-width': 1 }));
+                    if (!isMccb) {
+                        g.appendChild(createSvgEl('rect', { x: px + 5, y: 24, width: 12, height: 6, rx: 1, fill: '#16a34a' }));
+                    }
+                }
+                g.appendChild(createSvgEl('rect', { x: isMccb ? 18 : 3, y: isMccb ? 44 : 34, width: isMccb ? totalW - 36 : 60, height: isMccb ? 14 : 8, rx: 2, fill: '#0f172a' }));
+                if (isMccb) {
+                    g.appendChild(createSvgEl('circle', { cx: totalW - 14, cy: 26, r: 3.5, fill: '#dc2626' }));
+                } else {
+                    g.appendChild(createSvgEl('line', { x1: 12, y1: 18, x2: 32, y2: 18, stroke: '#dc2626', 'stroke-width': 2 }));
+                }
+
+                if (comp.leaderX !== undefined) {
+                    g.appendChild(createSvgEl('line', { x1: 0, y1: comp.leaderY, x2: comp.leaderX, y2: comp.leaderY, stroke: '#1e293b', 'stroke-width': 1.3 }));
+                    const lbl = createSvgEl('text', { x: comp.leaderX - 6, y: comp.leaderY - 2, 'text-anchor': 'end', 'font-size': 13, 'font-weight': 800, fill: '#0f172a' });
+                    lbl.textContent = comp.label;
+                    const sub = createSvgEl('text', { x: comp.leaderX - 6, y: comp.leaderY + 11, 'text-anchor': 'end', 'font-size': 10, 'font-weight': 600, fill: '#1e293b' });
+                    sub.textContent = comp.sub1;
+                    g.appendChild(lbl);
+                    g.appendChild(sub);
+                } else {
+                    const lbl = createSvgEl('text', { x: totalW / 2, y: -25, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 800, fill: '#0f172a' });
+                    lbl.textContent = comp.label;
+                    g.appendChild(lbl);
+                }
+            }
+
+            // 5. SMART RELAY
+            else if (comp.type === 'smart_relay') {
+                g.appendChild(createSvgEl('rect', { x: -4, y: -18, width: 92, height: 112, rx: 4, fill: 'transparent', stroke: '#3b82f6', 'stroke-width': 1.5, 'stroke-dasharray': '3,2', opacity: 0, class: 'hover-ring' }));
+                const lbl = createSvgEl('text', { x: 42, y: -6, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 800, fill: '#0f172a' });
+                lbl.textContent = comp.label || 'SMART RELAY';
+                g.appendChild(lbl);
+
+                g.appendChild(createSvgEl('rect', { x: 0, y: 0, width: 84, height: 88, rx: 3, fill: '#e2e8f0', stroke: '#1e293b', 'stroke-width': 1.5 }));
+                g.appendChild(createSvgEl('rect', { x: 4, y: 4, width: 76, height: 11, fill: '#cbd5e1', stroke: '#475569', 'stroke-width': 0.8 }));
+                g.appendChild(createSvgEl('rect', { x: 4, y: 73, width: 76, height: 11, fill: '#cbd5e1', stroke: '#475569', 'stroke-width': 0.8 }));
+                for (let i = 0; i < 6; i++) {
+                    g.appendChild(createSvgEl('circle', { cx: 12 + i * 12, cy: 9.5, r: 2.3, fill: '#64748b' }));
+                    g.appendChild(createSvgEl('circle', { cx: 12 + i * 12, cy: 78.5, r: 2.3, fill: '#64748b' }));
+                }
+                g.appendChild(createSvgEl('rect', { x: 10, y: 23, width: 40, height: 28, rx: 2, fill: '#94a3b8', stroke: '#334155', 'stroke-width': 1.2 }));
+                g.appendChild(createSvgEl('polygon', { points: '64,25 60,30 68,30', fill: '#475569' }));
+                g.appendChild(createSvgEl('polygon', { points: '64,49 60,44 68,44', fill: '#475569' }));
+                g.appendChild(createSvgEl('polygon', { points: '54,37 59,33 59,41', fill: '#475569' }));
+                g.appendChild(createSvgEl('polygon', { points: '74,37 69,33 69,41', fill: '#475569' }));
+                g.appendChild(createSvgEl('rect', { x: 44, y: 58, width: 7, height: 7, rx: 1, fill: '#64748b' }));
+                g.appendChild(createSvgEl('rect', { x: 55, y: 58, width: 7, height: 7, rx: 1, fill: '#eab308' }));
+                g.appendChild(createSvgEl('rect', { x: 66, y: 58, width: 7, height: 7, rx: 1, fill: '#334155' }));
+            }
+
+            // 6. MCB 1 FASA (F1) & ELCB 1 FASA (2 POLE)
+            else if (comp.type === 'mcb1' || comp.type === 'elcb1') {
+                const isElcb = comp.type === 'elcb1';
+                const poles = isElcb ? 2 : 1;
+                const wTotal = poles * 22;
+                g.appendChild(createSvgEl('rect', { x: -4, y: -22, width: wTotal + 8, height: 120, rx: 4, fill: 'transparent', stroke: '#3b82f6', 'stroke-width': 1.5, 'stroke-dasharray': '3,2', opacity: 0, class: 'hover-ring' }));
+                for (let p = 0; p < poles; p++) {
+                    const px = p * 22;
+                    g.appendChild(createSvgEl('line', { x1: px + 11, y1: -20, x2: px + 11, y2: 0, stroke: '#0f172a', 'stroke-width': 2.2 }));
+                    g.appendChild(createSvgEl('line', { x1: px + 11, y1: 76, x2: px + 11, y2: 96, stroke: '#0f172a', 'stroke-width': 2.2 }));
+                    g.appendChild(createSvgEl('rect', { x: px, y: 0, width: 22, height: 76, rx: 1.5, fill: '#f8fafc', stroke: '#1e293b', 'stroke-width': 1.3 }));
+                    g.appendChild(createSvgEl('circle', { cx: px + 11, cy: 8, r: 3.5, fill: '#94a3b8', stroke: '#334155', 'stroke-width': 1 }));
+                    g.appendChild(createSvgEl('circle', { cx: px + 11, cy: 68, r: 3.5, fill: '#94a3b8', stroke: '#334155', 'stroke-width': 1 }));
+                    g.appendChild(createSvgEl('rect', { x: px + 5, y: 24, width: 12, height: 6, rx: 1, fill: '#16a34a' }));
+                }
+                g.appendChild(createSvgEl('rect', { x: 4, y: 34, width: wTotal - 8, height: 8, rx: 1.5, fill: isElcb ? '#0284c7' : '#0f172a' }));
+                if (isElcb) {
+                    g.appendChild(createSvgEl('rect', { x: 27, y: 17, width: 12, height: 9, rx: 1.5, fill: '#eab308', stroke: '#1e293b', 'stroke-width': 0.9 }));
+                    const tBtn = createSvgEl('text', { x: 33, y: 23.5, 'text-anchor': 'middle', 'font-size': 6.5, 'font-weight': 800, fill: '#0f172a' });
+                    tBtn.textContent = 'T';
+                    g.appendChild(tBtn);
+                }
+
+                if (comp.leaderX !== undefined) {
+                    g.appendChild(createSvgEl('line', { x1: wTotal, y1: comp.leaderY, x2: comp.leaderX, y2: comp.leaderY, stroke: '#1e293b', 'stroke-width': 1.3 }));
+                    const lbl = createSvgEl('text', { x: comp.leaderX + 6, y: comp.leaderY - 2, 'text-anchor': 'start', 'font-size': 13, 'font-weight': 800, fill: '#0f172a' });
+                    lbl.textContent = comp.label;
+                    const sub = createSvgEl('text', { x: comp.leaderX + 6, y: comp.leaderY + 11, 'text-anchor': 'start', 'font-size': 10, 'font-weight': 600, fill: '#1e293b' });
+                    sub.textContent = comp.sub1;
+                    g.appendChild(lbl);
+                    g.appendChild(sub);
+                } else {
+                    const lbl = createSvgEl('text', { x: wTotal / 2, y: -25, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 800, fill: '#0f172a' });
+                    lbl.textContent = comp.label;
+                    g.appendChild(lbl);
+                }
+            }
+
+            // 6E. PLC (PROGRAMMABLE LOGIC CONTROLLER)
+            else if (comp.type === 'plc') {
+                g.appendChild(createSvgEl('rect', { x: -4, y: -18, width: 118, height: 110, rx: 4, fill: 'transparent', stroke: '#3b82f6', 'stroke-width': 1.5, 'stroke-dasharray': '3,2', opacity: 0, class: 'hover-ring' }));
+                const lbl = createSvgEl('text', { x: 55, y: -7, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 800, fill: '#0f172a' });
+                lbl.textContent = comp.label || 'PLC CPU';
+                g.appendChild(lbl);
+
+                g.appendChild(createSvgEl('rect', { x: 0, y: 0, width: 110, height: 84, rx: 3, fill: '#334155', stroke: '#0f172a', 'stroke-width': 1.6 }));
+                // Strip terminal input atas & output bawah
+                g.appendChild(createSvgEl('rect', { x: 4, y: 4, width: 102, height: 12, rx: 1, fill: '#cbd5e1', stroke: '#475569', 'stroke-width': 0.8 }));
+                g.appendChild(createSvgEl('rect', { x: 4, y: 68, width: 102, height: 12, rx: 1, fill: '#cbd5e1', stroke: '#475569', 'stroke-width': 0.8 }));
+                for (let i = 0; i < 9; i++) {
+                    g.appendChild(createSvgEl('circle', { cx: 11 + i * 11, cy: 10, r: 2.2, fill: '#334155' }));
+                    g.appendChild(createSvgEl('circle', { cx: 11 + i * 11, cy: 74, r: 2.2, fill: '#334155' }));
+                }
+                // Layar Status & Indikator LED I/O
+                g.appendChild(createSvgEl('rect', { x: 8, y: 22, width: 42, height: 24, rx: 2, fill: '#94a3b8', stroke: '#0f172a', 'stroke-width': 1 }));
+                const lcdTxt = createSvgEl('text', { x: 29, y: 37, 'text-anchor': 'middle', 'font-size': 7.5, 'font-weight': 800, fill: '#0f172a' });
+                lcdTxt.textContent = 'PLC RUN';
+                g.appendChild(lcdTxt);
+
+                // Baris LED Input & Output
+                for (let l = 0; l < 6; l++) {
+                    g.appendChild(createSvgEl('circle', { cx: 58 + l * 8, cy: 27, r: 2, fill: l < 3 ? '#22c55e' : '#94a3b8' }));
+                    g.appendChild(createSvgEl('circle', { cx: 58 + l * 8, cy: 39, r: 2, fill: l === 0 ? '#eab308' : '#94a3b8' }));
+                }
+                // Port Komunikasi & Saklar RUN/STOP
+                g.appendChild(createSvgEl('rect', { x: 10, y: 51, width: 18, height: 12, rx: 1, fill: '#0f172a', stroke: '#94a3b8', 'stroke-width': 0.8 }));
+                g.appendChild(createSvgEl('rect', { x: 36, y: 52, width: 14, height: 10, rx: 1, fill: '#22c55e', stroke: '#0f172a', 'stroke-width': 0.8 }));
+            }
+
+            // 6F. TIMER RELAY (TDR) & PHASE FAILURE RELAY (PFR)
+            else if (comp.type === 'timer_tdr' || comp.type === 'pfr_relay') {
+                const isTdr = comp.type === 'timer_tdr';
+                g.appendChild(createSvgEl('rect', { x: -4, y: -18, width: 42, height: 104, rx: 4, fill: 'transparent', stroke: '#3b82f6', 'stroke-width': 1.5, 'stroke-dasharray': '3,2', opacity: 0, class: 'hover-ring' }));
+                const lbl = createSvgEl('text', { x: 17, y: -7, 'text-anchor': 'middle', 'font-size': 10.5, 'font-weight': 800, fill: '#0f172a' });
+                lbl.textContent = comp.label || (isTdr ? 'TDR' : 'PFR');
+                g.appendChild(lbl);
+
+                g.appendChild(createSvgEl('rect', { x: 0, y: 0, width: 34, height: 76, rx: 2, fill: '#f8fafc', stroke: '#1e293b', 'stroke-width': 1.4 }));
+                // Terminal atas & bawah
+                [8, 17, 26].forEach(sx => {
+                    g.appendChild(createSvgEl('circle', { cx: sx, cy: 7, r: 2.5, fill: '#64748b' }));
+                    g.appendChild(createSvgEl('circle', { cx: sx, cy: 69, r: 2.5, fill: '#64748b' }));
+                });
+                // LED indikator status
+                g.appendChild(createSvgEl('circle', { cx: 11, cy: 19, r: 2.5, fill: '#22c55e' }));
+                g.appendChild(createSvgEl('circle', { cx: 23, cy: 19, r: 2.5, fill: isTdr ? '#f97316' : '#ef4444' }));
+                // Dial putar pengaturan waktu / tegangan
+                g.appendChild(createSvgEl('circle', { cx: 17, cy: 40, r: 10, fill: isTdr ? '#fed7aa' : '#fecaca', stroke: '#334155', 'stroke-width': 1.1 }));
+                g.appendChild(createSvgEl('line', { x1: 17, y1: 40, x2: 23, y2: 34, stroke: '#0f172a', 'stroke-width': 1.6 }));
+                if (!isTdr) {
+                    g.appendChild(createSvgEl('circle', { cx: 17, cy: 56, r: 5, fill: '#e2e8f0', stroke: '#475569', 'stroke-width': 0.9 }));
+                }
+            }
+
+            // 6G. RELAY KACA (MY2 / MY4 + SOKET DIN)
+            else if (comp.type === 'relay_my') {
+                g.appendChild(createSvgEl('rect', { x: -4, y: -18, width: 38, height: 104, rx: 4, fill: 'transparent', stroke: '#3b82f6', 'stroke-width': 1.5, 'stroke-dasharray': '3,2', opacity: 0, class: 'hover-ring' }));
+                const lbl = createSvgEl('text', { x: 15, y: -7, 'text-anchor': 'middle', 'font-size': 10.5, 'font-weight': 800, fill: '#0f172a' });
+                lbl.textContent = comp.label || 'R1';
+                g.appendChild(lbl);
+
+                // Soket hitam bawah
+                g.appendChild(createSvgEl('rect', { x: 0, y: 0, width: 30, height: 76, rx: 2, fill: '#1e293b', stroke: '#0f172a', 'stroke-width': 1.3 }));
+                // Rumah relay transparan kebiruan di tengah
+                g.appendChild(createSvgEl('rect', { x: 3, y: 15, width: 24, height: 46, rx: 2, fill: '#bae6fd', stroke: '#0284c7', 'stroke-width': 1.1, opacity: 0.92 }));
+                // Kumparan tembaga & indikator LED di dalam kaca
+                g.appendChild(createSvgEl('rect', { x: 8, y: 24, width: 14, height: 22, rx: 1, fill: '#d97706', stroke: '#78350f', 'stroke-width': 0.8 }));
+                g.appendChild(createSvgEl('circle', { cx: 15, cy: 53, r: 2.5, fill: '#ef4444' }));
+            }
+
+            // 6H. FUSE HOLDER (RUMAH SEKRING REL DIN)
+            else if (comp.type === 'fuse') {
+                g.appendChild(createSvgEl('rect', { x: -4, y: -20, width: 28, height: 112, rx: 4, fill: 'transparent', stroke: '#3b82f6', 'stroke-width': 1.5, 'stroke-dasharray': '3,2', opacity: 0, class: 'hover-ring' }));
+                g.appendChild(createSvgEl('line', { x1: 10, y1: -18, x2: 10, y2: 0, stroke: '#0f172a', 'stroke-width': 2 }));
+                g.appendChild(createSvgEl('line', { x1: 10, y1: 72, x2: 10, y2: 90, stroke: '#0f172a', 'stroke-width': 2 }));
+                g.appendChild(createSvgEl('rect', { x: 0, y: 0, width: 20, height: 72, rx: 1.5, fill: '#f8fafc', stroke: '#1e293b', 'stroke-width': 1.3 }));
+                // Tuas laci sekring
+                g.appendChild(createSvgEl('rect', { x: 3, y: 18, width: 14, height: 36, rx: 1.5, fill: '#475569', stroke: '#0f172a', 'stroke-width': 1 }));
+                g.appendChild(createSvgEl('circle', { cx: 10, cy: 25, r: 2.2, fill: '#ef4444' }));
+                const lbl = createSvgEl('text', { x: 10, y: -23, 'text-anchor': 'middle', 'font-size': 10.5, 'font-weight': 800, fill: '#0f172a' });
+                lbl.textContent = comp.label || 'FU';
+                g.appendChild(lbl);
+            }
+
+            // 6I. POWER SUPPLY DC (SMPS 24V DC)
+            else if (comp.type === 'smps_dc') {
+                g.appendChild(createSvgEl('rect', { x: -4, y: -18, width: 64, height: 112, rx: 4, fill: 'transparent', stroke: '#3b82f6', 'stroke-width': 1.5, 'stroke-dasharray': '3,2', opacity: 0, class: 'hover-ring' }));
+                const lbl = createSvgEl('text', { x: 28, y: -7, 'text-anchor': 'middle', 'font-size': 10.5, 'font-weight': 800, fill: '#0f172a' });
+                lbl.textContent = comp.label || 'PSU 24V';
+                g.appendChild(lbl);
+
+                g.appendChild(createSvgEl('rect', { x: 0, y: 0, width: 56, height: 84, rx: 3, fill: '#cbd5e1', stroke: '#1e293b', 'stroke-width': 1.5 }));
+                g.appendChild(createSvgEl('rect', { x: 5, y: 18, width: 46, height: 48, rx: 2, fill: '#1e293b' }));
+                const pTxt = createSvgEl('text', { x: 28, y: 39, 'text-anchor': 'middle', 'font-size': 8.5, 'font-weight': 800, fill: '#38bdf8' });
+                pTxt.textContent = '24V DC';
+                const pSub = createSvgEl('text', { x: 28, y: 51, 'text-anchor': 'middle', 'font-size': 6.5, 'font-weight': 700, fill: '#94a3b8' });
+                pSub.textContent = 'SMPS';
+                g.appendChild(pTxt);
+                g.appendChild(pSub);
+                g.appendChild(createSvgEl('circle', { cx: 44, cy: 25, r: 2.5, fill: '#22c55e' }));
+                [12, 28, 44].forEach(sx => {
+                    g.appendChild(createSvgEl('circle', { cx: sx, cy: 9, r: 2.5, fill: '#475569' }));
+                    g.appendChild(createSvgEl('circle', { cx: sx, cy: 75, r: 2.5, fill: '#475569' }));
+                });
+            }
+
+            // 6J. VSD / INVERTER (VARIABLE SPEED DRIVE)
+            else if (comp.type === 'vsd_inverter') {
+                g.appendChild(createSvgEl('rect', { x: -4, y: -22, width: 92, height: 158, rx: 4, fill: 'transparent', stroke: '#3b82f6', 'stroke-width': 1.5, 'stroke-dasharray': '3,2', opacity: 0, class: 'hover-ring' }));
+                const lbl = createSvgEl('text', { x: 42, y: -9, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 800, fill: '#0f172a' });
+                lbl.textContent = comp.label || 'VSD-1';
+                g.appendChild(lbl);
+
+                g.appendChild(createSvgEl('rect', { x: 0, y: 0, width: 84, height: 124, rx: 4, fill: '#334155', stroke: '#0f172a', 'stroke-width': 1.6 }));
+                // Keypad & Layar Frekuensi Inverter
+                g.appendChild(createSvgEl('rect', { x: 12, y: 12, width: 60, height: 52, rx: 3, fill: '#1e293b', stroke: '#64748b', 'stroke-width': 1 }));
+                g.appendChild(createSvgEl('rect', { x: 18, y: 18, width: 48, height: 20, rx: 2, fill: '#0f172a' }));
+                const hzTxt = createSvgEl('text', { x: 42, y: 31, 'text-anchor': 'middle', 'font-size': 9.5, 'font-weight': 800, fill: '#ef4444' });
+                hzTxt.textContent = '50.0 Hz';
+                g.appendChild(hzTxt);
+                // Tombol RUN / STOP keypad
+                g.appendChild(createSvgEl('rect', { x: 20, y: 44, width: 18, height: 12, rx: 2, fill: '#16a34a' }));
+                g.appendChild(createSvgEl('rect', { x: 46, y: 44, width: 18, height: 12, rx: 2, fill: '#dc2626' }));
+                // Kisi heatsink pendingin bawah
+                for (let hx = 10; hx <= 74; hx += 8) {
+                    g.appendChild(createSvgEl('line', { x1: hx, y1: 72, x2: hx, y2: 114, stroke: '#0f172a', 'stroke-width': 2 }));
+                }
+            }
+
+            // 6K. TRAFO KONTROL STEP-DOWN
+            else if (comp.type === 'control_trafo') {
+                g.appendChild(createSvgEl('rect', { x: -4, y: -18, width: 84, height: 98, rx: 4, fill: 'transparent', stroke: '#3b82f6', 'stroke-width': 1.5, 'stroke-dasharray': '3,2', opacity: 0, class: 'hover-ring' }));
+                const lbl = createSvgEl('text', { x: 38, y: -7, 'text-anchor': 'middle', 'font-size': 10.5, 'font-weight': 800, fill: '#0f172a' });
+                lbl.textContent = comp.label || 'TR-1';
+                g.appendChild(lbl);
+
+                g.appendChild(createSvgEl('rect', { x: 4, y: 8, width: 68, height: 56, rx: 2, fill: '#64748b', stroke: '#1e293b', 'stroke-width': 1.4 }));
+                g.appendChild(createSvgEl('rect', { x: 16, y: 4, width: 44, height: 64, rx: 3, fill: '#b45309', stroke: '#451a03', 'stroke-width': 1.3 }));
+                const trTxt = createSvgEl('text', { x: 38, y: 38, 'text-anchor': 'middle', 'font-size': 7.5, 'font-weight': 800, fill: '#fef3c7' });
+                trTxt.textContent = '220/24V';
+                g.appendChild(trTxt);
+                g.appendChild(createSvgEl('rect', { x: 0, y: 66, width: 76, height: 6, rx: 1, fill: '#1e293b' }));
+            }
+
+            // 6L. KAPASITOR BANK 3 FASA
+            else if (comp.type === 'capacitor_bank') {
+                g.appendChild(createSvgEl('rect', { x: -4, y: -22, width: 58, height: 128, rx: 4, fill: 'transparent', stroke: '#3b82f6', 'stroke-width': 1.5, 'stroke-dasharray': '3,2', opacity: 0, class: 'hover-ring' }));
+                const lbl = createSvgEl('text', { x: 25, y: -9, 'text-anchor': 'middle', 'font-size': 10.5, 'font-weight': 800, fill: '#0f172a' });
+                lbl.textContent = comp.label || 'CAP-1';
+                g.appendChild(lbl);
+
+                // Bushing terminal atas
+                [12, 25, 38].forEach(bx => {
+                    g.appendChild(createSvgEl('rect', { x: bx - 3, y: 0, width: 6, height: 12, rx: 1, fill: '#334155' }));
+                });
+                // Tabung silinder aluminium kapasitor daya
+                g.appendChild(createSvgEl('rect', { x: 3, y: 12, width: 44, height: 84, rx: 6, fill: '#e2e8f0', stroke: '#334155', 'stroke-width': 1.5 }));
+                g.appendChild(createSvgEl('rect', { x: 3, y: 34, width: 44, height: 28, fill: '#0284c7' }));
+                const cTxt = createSvgEl('text', { x: 25, y: 47, 'text-anchor': 'middle', 'font-size': 7.5, 'font-weight': 800, fill: '#ffffff' });
+                cTxt.textContent = 'kVAr';
+                const cSub = createSvgEl('text', { x: 25, y: 57, 'text-anchor': 'middle', 'font-size': 6.5, 'font-weight': 700, fill: '#e0f2fe' });
+                cSub.textContent = '3 PHASE';
+                g.appendChild(cTxt);
+                g.appendChild(cSub);
+                // Baut mounting bawah
+                g.appendChild(createSvgEl('rect', { x: 20, y: 96, width: 10, height: 8, fill: '#475569' }));
+            }
+
+            // 8. TERMINAL BLOK DINAMIS (SATUAN, DUAAN, TIGAAN, EMPATAN, DST.)
             else if (comp.type === 'terminal') {
                 const pins = Array.isArray(comp.pins) ? comp.pins : [];
                 const pinW = 24;
                 const totalW = Math.max(pinW, pins.length * pinW);
                 const wireDir = comp.wireDir || 'top';
 
-                g.appendChild(createSvgEl('rect', { x: -4, y: -28, width: totalW + 8, height: 112, rx: 4, fill: 'none', stroke: '#3b82f6', 'stroke-width': 1.5, 'stroke-dasharray': '3,2', opacity: 0, class: 'hover-ring' }));
+                g.appendChild(createSvgEl('rect', { x: -4, y: -26, width: totalW + 8, height: 108, rx: 4, fill: 'transparent', stroke: '#3b82f6', 'stroke-width': 1.5, 'stroke-dasharray': '3,2', opacity: 0, class: 'hover-ring' }));
 
-                pins.forEach((pin, idx) => {
-                    const px = idx * pinW;
+                pins.forEach((pin, i) => {
+                    const px = i * pinW;
                     const cx = px + pinW / 2;
                     const wColor = pin.wireColor || '#1e293b';
 
                     // Kabel Atas
                     if (wireDir === 'top' || wireDir === 'both') {
-                        g.appendChild(createSvgEl('line', { x1: cx, y1: -26, x2: cx, y2: 0, stroke: wColor, 'stroke-width': 2.2 }));
+                        g.appendChild(createSvgEl('line', { x1: cx, y1: -24, x2: cx, y2: 0, stroke: wColor, 'stroke-width': 2.2 }));
                     }
                     // Kabel Bawah
                     if (wireDir === 'bottom' || wireDir === 'both') {
@@ -2705,6 +3063,8 @@
             const selInfo = document.getElementById('selectedInfo');
             const coordInfo = document.getElementById('coordInfo');
             const inspCoord = document.getElementById('inspectorCoordText');
+            const xInp = document.getElementById('compCoordXInput');
+            const yInp = document.getElementById('compCoordYInput');
             if (selInfo) {
                 const structName = comp.type === 'din_rail'
                     ? `Rel Omega (${comp.length}px)`
@@ -2722,6 +3082,307 @@
             if (inspCoord) {
                 inspCoord.textContent = `X: ${Math.round(comp.x)}, Y: ${Math.round(comp.y)}`;
             }
+            if (xInp) xInp.value = Math.round(comp.x);
+            if (yInp) yInp.value = Math.round(comp.y);
+        }
+
+        function openGeneralInspector(comp) {
+            const typeNames = {
+                lamp: 'Pilot Lamp',
+                pushbutton: 'Push Button',
+                emergency: 'Emergency Stop',
+                selector: 'Selector Switch',
+                selector_volt: 'Selector Voltmeter',
+                selector_amp: 'Selector Amperemeter',
+                buzzer: 'Buzzer / Alarm',
+                exhaust_fan: 'Exhaust Fan + Filter',
+                voltmeter: 'Volt Meter',
+                amperemeter: 'Ampere Meter',
+                freqmeter: 'Frekuensi Meter',
+                wattmeter: 'Watt Meter',
+                digital_meter: 'Digital Power Meter / kWh',
+                pfr_controller: 'PFR Controller',
+                ct: 'Trafo Arus (CT)',
+                pt: 'Trafo Tegangan (PT)',
+                mccb3: 'MCCB Utama 3 Fasa',
+                fuse: 'Fuse Holder (Sekring)',
+                mcb1: 'MCB 1 Fasa',
+                mcb3: 'MCB 3 Fasa',
+                elcb1: 'ELCB 1 Fasa',
+                elcb3: 'ELCB 3 Fasa',
+                contactor: 'Magnetik Kontaktor',
+                contactor_tor: 'Kontaktor + TOR',
+                timer_tdr: 'Timer Relay (TDR)',
+                relay_my: 'Relay Kaca MY2/MY4',
+                pfr_relay: 'Phase Failure Relay (PFR)',
+                smps_dc: 'Power Supply 24V DC',
+                smart_relay: 'Smart Relay',
+                plc: 'PLC Modul',
+                vsd_inverter: 'VSD / Inverter 3 Fasa',
+                control_trafo: 'Trafo Kontrol',
+                capacitor_bank: 'Kapasitor Bank 3 Fasa',
+                din_rail: 'Rel Omega (DIN Rail)',
+                duct: 'Duk Kabel',
+                busbar: 'Busbar Tembaga'
+            };
+            const isStruct = comp.type === 'din_rail' || comp.type === 'duct' || comp.type === 'busbar';
+            const hasColor = comp.type === 'lamp' || comp.type === 'pushbutton' || comp.type === 'emergency';
+            const hasPlate = comp.type === 'pushbutton' || comp.type === 'emergency';
+
+            document.getElementById('compTypeBadge').textContent = typeNames[comp.type] || 'Komponen Panel';
+            const len = Math.max(30, parseInt(comp.length) || 280);
+            const thick = Math.max(6, parseInt(comp.thickness) || 24);
+            document.getElementById('compInspectorTitle').textContent = isStruct
+                ? `${comp.label || typeNames[comp.type]} (${len}×${thick}px)`
+                : `${comp.label || comp.plate || typeNames[comp.type] || 'Komponen'} ${comp.sub1 || ''}`.trim();
+
+            const structSec = document.getElementById('structureLengthSection');
+            if (isStruct) {
+                structSec.classList.remove('hidden');
+                const isVert = comp.orientation === 'vertical';
+                document.getElementById('structSizeHeaderLabel').textContent = `Ukuran & Posisi ${typeNames[comp.type]}`;
+                document.getElementById('structLengthVal').textContent = `${len} × ${thick} px`;
+                document.getElementById('structLengthRange').value = len;
+                document.getElementById('structLengthNum').value = len;
+                document.getElementById('structThicknessVal').textContent = `${thick} px`;
+                document.getElementById('structThicknessRange').value = thick;
+                document.getElementById('structThicknessNum').value = thick;
+
+                document.getElementById('orientHorizBtn').className = !isVert
+                    ? 'py-1.5 px-2 rounded-lg text-xs font-bold border-2 border-slate-800 bg-slate-800 text-white transition'
+                    : 'py-1.5 px-2 rounded-lg text-xs font-bold border border-slate-300 bg-white text-slate-700 transition';
+                document.getElementById('orientVertBtn').className = isVert
+                    ? 'py-1.5 px-2 rounded-lg text-xs font-bold border-2 border-slate-800 bg-slate-800 text-white transition'
+                    : 'py-1.5 px-2 rounded-lg text-xs font-bold border border-slate-300 bg-white text-slate-700 transition';
+
+                const busbarRow = document.getElementById('busbarColorRow');
+                if (comp.type === 'busbar') busbarRow.classList.remove('hidden');
+                else busbarRow.classList.add('hidden');
+            } else {
+                structSec.classList.add('hidden');
+            }
+
+            const colorSec = document.getElementById('colorPickerSection');
+            if (hasColor) {
+                colorSec.classList.remove('hidden');
+                const col = comp.color || '#2b4c9b';
+                document.getElementById('colorHexLabel').textContent = col.toUpperCase();
+                document.getElementById('customColorInput').value = col;
+            } else {
+                colorSec.classList.add('hidden');
+            }
+
+            const selSec = document.getElementById('selectorAngleSection');
+            if (comp.type === 'selector' || comp.type === 'selector_volt' || comp.type === 'selector_amp') selSec.classList.remove('hidden');
+            else selSec.classList.add('hidden');
+
+            const plateGrp = document.getElementById('plateInputGroup');
+            if (hasPlate) {
+                plateGrp.classList.remove('hidden');
+                document.getElementById('compPlateInput').value = comp.plate || '';
+            } else {
+                plateGrp.classList.add('hidden');
+            }
+
+            document.getElementById('compLabelInput').value = comp.label || '';
+            document.getElementById('compSub1Input').value = comp.sub1 || '';
+            const sub2Grp = document.getElementById('sub2InputGroup');
+            if (comp.type === 'lamp' || comp.type === 'pushbutton' || comp.type === 'emergency') {
+                sub2Grp.classList.remove('hidden');
+                document.getElementById('compSub2Input').value = comp.sub2 || '';
+            } else {
+                sub2Grp.classList.add('hidden');
+            }
+        }
+
+        function setSelectedCoord(axis, val) {
+            if (!selectedId) return;
+            const comp = components.find(c => c.id === selectedId);
+            if (!comp) return;
+            const num = parseInt(val);
+            if (isNaN(num)) return;
+            comp[axis] = num;
+            const el = document.getElementById(comp.id);
+            if (el) el.setAttribute('transform', `translate(${comp.x}, ${comp.y})`);
+            updateSelectionBox();
+            updateCoordDisplay(comp);
+            renderStructureResizeHandle();
+            markAsUnsaved();
+        }
+
+        function alignSelectedInPanel(pos) {
+            if (!selectedId) return;
+            const comp = components.find(c => c.id === selectedId);
+            if (!comp) return;
+            pushUndoState();
+            const isDoor = comp.x < 520;
+            if (isDoor) {
+                comp.x = pos === 'left' ? 150 : pos === 'right' ? 360 : 255;
+            } else {
+                comp.x = pos === 'left' ? 680 : pos === 'right' ? 900 : 790;
+            }
+            const el = document.getElementById(comp.id);
+            if (el) el.setAttribute('transform', `translate(${comp.x}, ${comp.y})`);
+            updateSelectionBox();
+            updateCoordDisplay(comp);
+            renderStructureResizeHandle();
+            markAsUnsaved();
+        }
+
+        function setStructureOrientation(orient) {
+            if (!selectedId) return;
+            const comp = components.find(c => c.id === selectedId);
+            if (!comp || (comp.type !== 'din_rail' && comp.type !== 'duct' && comp.type !== 'busbar')) return;
+            pushUndoState();
+            comp.orientation = orient;
+            renderAllComponents();
+            selectComponent(comp.id);
+            markAsUnsaved();
+        }
+
+        function setCompColor(hex) {
+            if (!selectedId) return;
+            const comp = components.find(c => c.id === selectedId);
+            if (!comp) return;
+            pushUndoState();
+            comp.color = hex;
+            document.getElementById('colorHexLabel').textContent = hex.toUpperCase();
+            document.getElementById('customColorInput').value = hex;
+            renderAllComponents();
+            updateSelectionBox();
+            markAsUnsaved();
+        }
+
+        function setSelectorAngle(angle) {
+            if (!selectedId) return;
+            const comp = components.find(c => c.id === selectedId);
+            if (!comp || comp.type !== 'selector') return;
+            pushUndoState();
+            comp.angle = angle;
+            renderAllComponents();
+            updateSelectionBox();
+            markAsUnsaved();
+        }
+
+        function filterComponentLibrary(query) {
+            const q = (query || '').toLowerCase().trim();
+            document.querySelectorAll('#addMenu .lib-section').forEach(sec => {
+                let anyVisible = false;
+                sec.querySelectorAll('.lib-item').forEach(btn => {
+                    const match = !q || btn.textContent.toLowerCase().includes(q);
+                    btn.style.display = match ? '' : 'none';
+                    if (match) anyVisible = true;
+                });
+                sec.style.display = anyVisible ? '' : 'none';
+            });
+        }
+
+        function openBomModal() {
+            closeAllMenus();
+            const modal = document.getElementById('bomModal');
+            const container = document.getElementById('bomTableContainer');
+            if (!modal || !container) return;
+
+            const typeLabels = {
+                lamp: 'Pilot Lamp Indikator',
+                pushbutton: 'Push Button',
+                emergency: 'Emergency Stop Button',
+                selector: 'Selector Switch',
+                selector_volt: 'Selector Switch Voltmeter',
+                selector_amp: 'Selector Switch Amperemeter',
+                buzzer: 'Buzzer / Alarm Indikator',
+                exhaust_fan: 'Exhaust Fan + Filter Panel',
+                voltmeter: 'Volt Meter Analog',
+                amperemeter: 'Ampere Meter Analog',
+                freqmeter: 'Frekuensi Meter (Hz)',
+                wattmeter: 'Watt Meter',
+                digital_meter: 'Digital Power Meter / kWh 3 Fasa',
+                pfr_controller: 'Power Factor Regulator (PFR)',
+                ct: 'Trafo Arus (CT)',
+                pt: 'Trafo Tegangan (PT)',
+                mccb3: 'MCCB Utama 3 Fasa',
+                fuse: 'Fuse Holder / Sekring Kontrol',
+                mcb1: 'MCB 1 Fasa',
+                mcb3: 'MCB 3 Fasa',
+                elcb1: 'ELCB 1 Fasa (2P)',
+                elcb3: 'ELCB 3 Fasa (4P)',
+                contactor: 'Magnetik Kontaktor',
+                contactor_tor: 'Magnetik Kontaktor + TOR',
+                timer_tdr: 'Timer Delay Relay (TDR)',
+                relay_my: 'Relay Kontrol Kaca MY2/MY4',
+                pfr_relay: 'Phase Failure Relay (PFR)',
+                smps_dc: 'Power Supply SMPS 24V DC',
+                smart_relay: 'Smart Relay',
+                plc: 'PLC CPU Module',
+                vsd_inverter: 'VSD / Inverter 3 Fasa',
+                control_trafo: 'Trafo Step-Down Kontrol',
+                capacitor_bank: 'Kapasitor Bank 3 Fasa',
+                terminal: 'Blok Terminal DIN',
+                din_rail: 'Rel Omega (DIN Rail)',
+                duct: 'Duk Kabel (Wiring Duct)',
+                busbar: 'Busbar Tembaga'
+            };
+
+            if (components.length === 0) {
+                container.innerHTML = '<div class="p-6 text-center text-xs text-slate-500">Belum ada komponen terpasang di panel.</div>';
+            } else {
+                let rows = '';
+                components.forEach((c, idx) => {
+                    const nama = typeLabels[c.type] || c.type;
+                    const kode = c.label || c.title || '-';
+                    const ket = c.type === 'terminal'
+                        ? `${(c.pins || []).length} Pin (${(c.pins || []).map(p => p.name).join(', ')})`
+                        : (c.type === 'din_rail' || c.type === 'duct' || c.type === 'busbar')
+                        ? `${c.orientation === 'vertical' ? 'Vertikal' : 'Horisontal'} (${c.length}×${c.thickness || 24}px)`
+                        : `${c.sub1 || ''} ${c.sub2 || ''}`.trim() || '-';
+                    const lokasi = c.x < 520 ? 'Pintu Depan' : 'Dalam Panel';
+                    rows += `<tr class="border-t border-slate-100 hover:bg-slate-50">
+                        <td class="px-3 py-2 text-slate-400 mono">${idx + 1}</td>
+                        <td class="px-3 py-2 font-semibold text-slate-800">${nama}</td>
+                        <td class="px-3 py-2 mono font-bold text-blue-700">${kode}</td>
+                        <td class="px-3 py-2 text-slate-600">${ket}</td>
+                        <td class="px-3 py-2 text-slate-500">${lokasi}</td>
+                    </tr>`;
+                });
+                container.innerHTML = `<table class="w-full text-left text-[11px]">
+                    <thead class="bg-slate-100 text-slate-600 font-bold uppercase text-[10px]">
+                        <tr>
+                            <th class="px-3 py-2">#</th>
+                            <th class="px-3 py-2">Jenis Komponen</th>
+                            <th class="px-3 py-2">Kode</th>
+                            <th class="px-3 py-2">Spesifikasi / Keterangan</th>
+                            <th class="px-3 py-2">Lokasi</th>
+                        </tr>
+                    </thead>
+                    <tbody>${rows}</tbody>
+                </table>`;
+            }
+            modal.classList.remove('hidden');
+        }
+
+        function closeBomModal() {
+            const modal = document.getElementById('bomModal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function exportBomCSV() {
+            const lines = ['No,Jenis Komponen,Kode,Keterangan,Lokasi'];
+            components.forEach((c, idx) => {
+                const kode = (c.label || c.title || '-').replace(/,/g, ' ');
+                const ket = (c.type === 'terminal'
+                    ? `${(c.pins || []).length} Pin (${(c.pins || []).map(p => p.name).join(' ')})`
+                    : `${c.sub1 || ''} ${c.sub2 || ''}`.trim() || '-').replace(/,/g, ' ');
+                const lokasi = c.x < 520 ? 'Pintu Depan' : 'Dalam Panel';
+                lines.push(`${idx + 1},${c.type},"${kode}","${ket}",${lokasi}`);
+            });
+            const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'daftar_komponen_panel_BOM.csv';
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Daftar komponen (CSV) berhasil diunduh!');
         }
 
         function nudgeSelectedComponent(dx, dy) {
@@ -3105,21 +3766,36 @@
             pushUndoState();
             const newId = 'dev_' + Date.now();
             const presets = {
+                mccb3: { x: 720, y: 110, label: 'MCCB-1', sub1: '(MAIN BREAKER 3P)', leaderX: -85, leaderY: 52 },
+                fuse: { x: 940, y: 120, label: 'FU-1', sub1: '(SEKRING 2A)' },
                 mcb1: { x: 890, y: 120, label: 'F2', sub1: '(MCB 1 FASA)', leaderX: 110, leaderY: 45 },
                 mcb3: { x: 740, y: 120, label: 'Q2', sub1: '(MCB 3 FASA)', leaderX: -90, leaderY: 45 },
                 elcb1: { x: 870, y: 120, label: 'ELCB-1P', sub1: '(30mA 2P)' },
                 elcb3: { x: 750, y: 120, label: 'ELCB-3P', sub1: '(30mA 4P)' },
                 contactor: { x: 895, y: 292, label: 'K3', sub1: '(KONTAKTOR)' },
                 contactor_tor: { x: 895, y: 292, label: 'K3', sub1: 'TOR', leaderX: 115, leaderY: 112 },
+                timer_tdr: { x: 860, y: 292, label: 'T1', sub1: '(TIMER TDR)' },
+                relay_my: { x: 905, y: 292, label: 'R1', sub1: '(RELAY MY4)' },
+                pfr_relay: { x: 815, y: 292, label: 'PFR', sub1: '(PHASE FAILURE)' },
+                smps_dc: { x: 710, y: 115, label: 'PSU-1', sub1: '(24V DC)' },
                 smart_relay: { x: 810, y: 120, label: 'SMART RELAY', sub1: '' },
                 plc: { x: 790, y: 115, label: 'PLC CPU', sub1: '(DI/DO MODULE)' },
+                vsd_inverter: { x: 780, y: 265, label: 'VSD-1', sub1: '(INVERTER 3F)' },
+                control_trafo: { x: 710, y: 395, label: 'TR-1', sub1: '(220V/24V)' },
                 selector: { x: 255, y: 420, angle: 0, label: 'S-48', sub1: '(SELECTOR)' },
+                selector_volt: { x: 150, y: 215, angle: 0, label: 'VSS', sub1: '(SELECTOR VOLT)' },
+                selector_amp: { x: 360, y: 215, angle: 0, label: 'ASS', sub1: '(SELECTOR AMP)' },
+                buzzer: { x: 360, y: 325, label: 'BZ-1', sub1: '(ALARM BUZZER)' },
+                exhaust_fan: { x: 150, y: 432, label: 'FAN-1', sub1: '(EXHAUST FAN)' },
                 voltmeter: { x: 150, y: 120, label: 'V', sub1: '(VOLT METER)' },
                 amperemeter: { x: 255, y: 120, label: 'A', sub1: '(AMPERE METER)' },
                 freqmeter: { x: 360, y: 120, label: 'Hz', sub1: '(FREKUENSI)' },
                 wattmeter: { x: 255, y: 215, label: 'W', sub1: '(WATT METER)' },
+                digital_meter: { x: 255, y: 130, label: 'PM-1', sub1: '(DIGITAL kWh METER)' },
+                pfr_controller: { x: 255, y: 235, label: 'PFR-C', sub1: '(POWER FACTOR)' },
                 ct: { x: 720, y: 215, label: 'CT-1', sub1: '(TRAFO ARUS)' },
-                pt: { x: 820, y: 215, label: 'PT-1', sub1: '(TRAFO TEGANGAN)' }
+                pt: { x: 820, y: 215, label: 'PT-1', sub1: '(TRAFO TEGANGAN)' },
+                capacitor_bank: { x: 880, y: 405, label: 'CAP-1', sub1: '(KAPASITOR 3F)' }
             };
             const base = presets[type] || { x: 800, y: 250, label: 'DEV', sub1: '' };
             components.push({
@@ -3667,7 +4343,7 @@
                         toggleWireDrawingMode();
                         selectWire(createdId);
                         markAsUnsaved();
-                        showToast('Kabel dibuat! Ubah bentuk (Lurus/Lengkung/Siku) atau warna di panel kanan.');
+                        showToast('Kabel berhasil dibuat! Ubah bentuk (Lurus/Lengkung/Siku) atau warna di panel kanan.');
                     }
                 }
                 if (draggingWireHandle) {
@@ -3676,13 +4352,10 @@
                     }
                     draggingWireHandle = null;
                 }
-                if (draggingComp) {
-                    if (dragOffset.moved > 0 && dragOffset.startSnapshot) {
-                        pushUndoState(dragOffset.startSnapshot);
-                    }
-                    draggingComp = null;
-                    setTimeout(() => { dragOffset.moved = 0; }, 50);
+                if (draggingComp && dragOffset.moved > 0 && dragOffset.startSnapshot) {
+                    pushUndoState(dragOffset.startSnapshot);
                 }
+                draggingComp = null;
             });
 
             window.addEventListener('click', (evt) => {
