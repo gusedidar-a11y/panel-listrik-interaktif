@@ -601,6 +601,20 @@
                     </div>
                 </div>
 
+                <!-- Overload (OL TOR K1 / K2) -->
+                <div class="mb-2.5">
+                    <div class="text-[10px] uppercase font-bold text-slate-400 mb-1">Overload (OL TOR)</div>
+                    <div class="grid grid-cols-2 gap-1.5">
+                        <button onclick="simToggleOL('OL_K1')" class="sim-btn flex items-center justify-center gap-1 py-2 rounded-lg bg-orange-600 hover:bg-orange-500 font-bold text-[11px]">
+                            <span class="sim-led" id="simLed_OLK1"></span>OL K1 (TOR)
+                        </button>
+                        <button onclick="simToggleOL('OL_K2')" class="sim-btn flex items-center justify-center gap-1 py-2 rounded-lg bg-orange-600 hover:bg-orange-500 font-bold text-[11px]">
+                            <span class="sim-led" id="simLed_OLK2"></span>OL K2 (TOR)
+                        </button>
+                    </div>
+                    <div class="text-[10px] text-slate-400 mt-1 leading-snug">OL K1 → H1+K1 mati, H2 menyala steady. OL K2 → H3+K2 mati, H2 menyala steady. Berlaku di MANUAL &amp; AUTO. Reset OL dulu sebelum restart.</div>
+                </div>
+
                 <!-- Emergency -->
                 <div class="mb-2">
                     <button onclick="simToggleEmergency()" class="sim-btn w-full flex items-center justify-center gap-2 py-2.5 rounded-lg bg-rose-700 hover:bg-rose-600 font-extrabold text-sm border border-rose-500">
@@ -4931,6 +4945,17 @@
          *      lagi untuk memulai siklus (tidak auto-restart).
          *  - Kontaktor K1 aktif mengikuti H1 (saat H1 menyala, K1 ikut aktif).
          *  - Kontaktor K2 aktif mengikuti H3 (saat H3 menyala, K2 ikut aktif).
+         *  - Interlock forward-reverse: saat H1+K1 aktif, H3+K2 tidak bisa
+         *    dinyalakan (tombol S-43 diblokir), dan sebaliknya (S-41 diblokir
+         *    saat H3+K2 aktif). Mencegah kedua arah menyala bersamaan.
+         *  - Overload (OL TOR): OL K1 trip → H1+K1 mati, H2 menyala steady
+         *    (tidak kedip). OL K2 trip → H3+K2 mati, H2 menyala steady.
+         *    Berlaku di MANUAL & AUTO. OL harus di-reset sebelum restart.
+         *    H2 berkedip hanya saat emergency; H2 steady saat OL.
+         *    Saat OL di-reset:
+         *    - Mode MANUAL: H1+K1 / H3+K2 dikembalikan ke state sebelum OL trip
+         *      (dengan tetap menjaga interlock forward-reverse).
+         *    - Mode AUTO: tidak ada auto-restore, user harus tekan S-44 lagi.
          *  - Lampu mati semua (kecuali R/S/T) bila selector TENGAH atau
          *    emergency aktif.
          */
@@ -4951,7 +4976,11 @@
             autoRemaining: 0,         // sisa detik fase auto
             autoTimer: null,          // interval handle
             preEmergencyH1: false,    // simpan state H1 sebelum emergency (restore mode MANUAL)
-            preEmergencyH3: false     // simpan state H3 sebelum emergency (restore mode MANUAL)
+            preEmergencyH3: false,    // simpan state H3 sebelum emergency (restore mode MANUAL)
+            olK1: false,              // status overload K1 (TOR trip) — toggle latch
+            olK2: false,              // status overload K2 (TOR trip) — toggle latch
+            preOlH1: false,           // simpan state H1 sebelum OL K1 trip (restore mode MANUAL)
+            preOlH3: false            // simpan state H3 sebelum OL K2 trip (restore mode MANUAL)
         };
 
         // Helper: menentukan apakah sebuah lampu sedang menyala (untuk rendering)
@@ -4959,13 +4988,16 @@
             if (!simState.active) return false;
             // R, S, T selalu menyala saat simulasi aktif (indikator daya)
             if (lampId === 'lamp_r' || lampId === 'lamp_s' || lampId === 'lamp_t') return true;
-            // H2 hanya menyala (kedip) saat emergency aktif
-            if (lampId === 'lamp_h2') return simState.emergency;
+            // H2 menyala saat emergency (kedip) ATAU saat OL K1/K2 trip (steady, tidak kedip)
+            if (lampId === 'lamp_h2') return simState.emergency || simState.olK1 || simState.olK2;
             // H1 dan H3 hanya menyala jika selector tidak tengah dan emergency tidak aktif
             if (simState.emergency) return false;
             if (simState.selector === 'tengah') return false;
             // Mode AUTO: siklus hanya jalan jika S-44 (START AUTO) sudah ditekan
             if (simState.selector === 'auto' && !simState.autoStarted) return false;
+            // OL trip: lampu yang sesuai dipaksa mati meskipun state h1/h3 true
+            if (lampId === 'lamp_h1' && simState.olK1) return false;
+            if (lampId === 'lamp_h3' && simState.olK2) return false;
             if (lampId === 'lamp_h1') return simState.h1;
             if (lampId === 'lamp_h3') return simState.h3;
             return false;
@@ -5025,6 +5057,10 @@
             simState.autoStarted = false;
             simState.ls1 = false;
             simState.ls2 = false;
+            simState.olK1 = false;
+            simState.olK2 = false;
+            simState.preOlH1 = false;
+            simState.preOlH3 = false;
             simStopAutoTimer();
             simUpdateLampLeds();
             simUpdateButtonLeds();
@@ -5042,6 +5078,10 @@
             simState.btnS43 = false;
             simState.btnS44 = false;
             simState.autoStarted = false;  // auto harus di-start ulang via S-44
+            simState.olK1 = false;           // reset OL saat pindah selector
+            simState.olK2 = false;
+            simState.preOlH1 = false;        // reset pre-OL state saat pindah selector
+            simState.preOlH3 = false;
             // LS tetap dalam state terakhir (fisik limit switch)
             simUpdatePanel();
             simUpdateLampLeds();
@@ -5084,10 +5124,14 @@
                     showToast('S-44 (START AUTO) hanya berfungsi saat selector di posisi AUTO.');
                     return;
                 }
+                if (simState.olK1 || simState.olK2) {
+                    showToast('⚠️ OL aktif — reset OL K1/K2 dulu sebelum memulai AUTO.');
+                    return;
+                }
                 simState.btnS44 = true;
                 simState.autoStarted = true;
                 simStartAutoCycle();
-                showToast('S-44 ditekan → Siklus AUTO dimulai (H1 5s → H3 5s → ...).');
+                showToast('S-44 ditekan → Siklus AUTO dimulai (H1+K1 ON → LS2 → H3+K2 ON → LS1 → ...).');
                 simUpdatePanel();
                 simUpdateLampLeds();
                 simUpdateButtonLeds();
@@ -5105,14 +5149,33 @@
                 showToast('Selector di TENGAH / AUTO — tombol manual tidak bisa diaktifkan.');
                 return;
             }
+            // === INTERLOCK FORWARD-REVERSE ===
+            // Saat H1+K1 aktif, H3+K2 tidak bisa dinyalakan (dan sebaliknya).
+            // Ini mencegah kedua arah menyala bersamaan (interlock elektrik).
             if (compId === 'btn_s41') {
+                if (simState.h3) {
+                    showToast('⛔ Interlock: H3+K2 sedang aktif — H1+K1 tidak bisa dinyalakan. Matikan H3 via LS1 dulu.');
+                    return;
+                }
+                if (simState.olK1) {
+                    showToast('⚠️ OL K1 trip — reset OL K1 dulu sebelum menyalakan H1+K1.');
+                    return;
+                }
                 simState.btnS41 = true;
                 simState.h1 = true;          // H1 menyala saat S-41 ditekan
-                showToast('S-41 ditekan → H1 menyala. Tekan LS2 untuk mematikan.');
+                showToast('S-41 ditekan → H1+K1 menyala. Tekan LS2 untuk mematikan.');
             } else if (compId === 'btn_s43') {
+                if (simState.h1) {
+                    showToast('⛔ Interlock: H1+K1 sedang aktif — H3+K2 tidak bisa dinyalakan. Matikan H1 via LS2 dulu.');
+                    return;
+                }
+                if (simState.olK2) {
+                    showToast('⚠️ OL K2 trip — reset OL K2 dulu sebelum menyalakan H3+K2.');
+                    return;
+                }
                 simState.btnS43 = true;
                 simState.h3 = true;          // H3 menyala saat S-43 ditekan
-                showToast('S-43 ditekan → H3 menyala. Tekan LS1 untuk mematikan.');
+                showToast('S-43 ditekan → H3+K2 menyala. Tekan LS1 untuk mematikan.');
             }
             simUpdatePanel();
             simUpdateLampLeds();
@@ -5185,6 +5248,79 @@
             } else {
                 showToast('LS hanya berfungsi di mode MANUAL atau AUTO (setelah S-44 ditekan).');
                 return;
+            }
+            simUpdatePanel();
+            simUpdateLampLeds();
+            simUpdateButtonLeds();
+            renderAllComponents();
+        }
+
+        // Toggle overload (OL K1 / OL K2) — simulasikan trip TOR pada kontaktor.
+        // OL K1 trip → H1+K1 mati, H2 menyala steady (tidak kedip).
+        // OL K2 trip → H3+K2 mati, H2 menyala steady (tidak kedip).
+        // Berlaku di mode MANUAL dan AUTO. OL harus di-reset (toggle off) sebelum restart.
+        function simToggleOL(name) {
+            if (!simState.active) return;
+            if (simState.emergency) { showToast('🛑 Emergency aktif — OL diblokir.'); return; }
+            if (simState.selector === 'tengah') {
+                showToast('OL hanya berfungsi di mode MANUAL atau AUTO.');
+                return;
+            }
+            if (name === 'OL_K1') {
+                simState.olK1 = !simState.olK1;
+                if (simState.olK1) {
+                    // OL K1 trip → simpan state H1 sebelum trip, matikan H1+K1, H2 steady
+                    simState.preOlH1 = simState.h1;
+                    simState.h1 = false;
+                    // Hentikan siklus AUTO jika sedang berjalan
+                    if (simState.selector === 'auto' && simState.autoStarted) {
+                        simState.autoStarted = false;
+                        simStopAutoTimer();
+                    }
+                    showToast('⚠️ OL K1 trip → H1+K1 mati, H2 menyala steady (indikator overload).');
+                } else {
+                    // OL K1 direset — perilaku berbeda per mode selector
+                    if (simState.selector === 'manual') {
+                        // Mode MANUAL: kembalikan H1+K1 ke state sebelum OL trip
+                        // (dengan tetap menjaga interlock: jangan restore H1 jika H3 sedang aktif)
+                        if (simState.preOlH1 && !simState.h3) {
+                            simState.h1 = true;
+                            showToast('OL K1 direset → H1+K1 dikembalikan ke kondisi sebelum OL (mode MANUAL).');
+                        } else {
+                            showToast('OL K1 direset. H2 mati. (H1 tidak di-restore: H3 aktif atau H1 sebelumnya mati.)');
+                        }
+                    } else {
+                        // Mode AUTO: tidak ada auto-restore, user harus tekan S-44 lagi
+                        showToast('OL K1 direset. H2 mati. Mode AUTO — tekan S-44 (START AUTO) untuk melanjutkan.');
+                    }
+                }
+            } else if (name === 'OL_K2') {
+                simState.olK2 = !simState.olK2;
+                if (simState.olK2) {
+                    // OL K2 trip → simpan state H3 sebelum trip, matikan H3+K2, H2 steady
+                    simState.preOlH3 = simState.h3;
+                    simState.h3 = false;
+                    if (simState.selector === 'auto' && simState.autoStarted) {
+                        simState.autoStarted = false;
+                        simStopAutoTimer();
+                    }
+                    showToast('⚠️ OL K2 trip → H3+K2 mati, H2 menyala steady (indikator overload).');
+                } else {
+                    // OL K2 direset — perilaku berbeda per mode selector
+                    if (simState.selector === 'manual') {
+                        // Mode MANUAL: kembalikan H3+K2 ke state sebelum OL trip
+                        // (dengan tetap menjaga interlock: jangan restore H3 jika H1 sedang aktif)
+                        if (simState.preOlH3 && !simState.h1) {
+                            simState.h3 = true;
+                            showToast('OL K2 direset → H3+K2 dikembalikan ke kondisi sebelum OL (mode MANUAL).');
+                        } else {
+                            showToast('OL K2 direset. H2 mati. (H3 tidak di-restore: H1 aktif atau H3 sebelumnya mati.)');
+                        }
+                    } else {
+                        // Mode AUTO: tidak ada auto-restore, user harus tekan S-44 lagi
+                        showToast('OL K2 direset. H2 mati. Mode AUTO — tekan S-44 (START AUTO) untuk melanjutkan.');
+                    }
+                }
             }
             simUpdatePanel();
             simUpdateLampLeds();
@@ -5397,6 +5533,8 @@
             set('simLed_s44', simState.btnS44 || simState.autoStarted, 'on');
             set('simLed_LS2', simState.ls2, 'warn');
             set('simLed_LS1', simState.ls1, 'warn');
+            set('simLed_OLK1', simState.olK1, 'err');
+            set('simLed_OLK2', simState.olK2, 'err');
             set('simLed_EMG', simState.emergency, 'err');
         }
 
