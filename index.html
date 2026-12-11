@@ -50,6 +50,46 @@
         ::-webkit-scrollbar-thumb:hover {
             background: #94a3b8;
         }
+
+        /* ============================== SIMULASI ============================== */
+        /* Lampu menyala saat simulasi aktif (efek glow) */
+        .sim-lamp-on { filter: drop-shadow(0 0 6px currentColor) drop-shadow(0 0 12px currentColor); }
+        .sim-lamp-dim { opacity: 0.28; }
+
+        /* Lampu emergency berkedip */
+        @keyframes simBlink {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0.15; }
+        }
+        .sim-blink { animation: simBlink 0.5s steps(1, end) infinite; }
+
+        /* Tombol yang sedang ditekan (manual mode) */
+        .sim-pressed .sim-actuator { filter: brightness(0.7) drop-shadow(0 0 3px #f8fafc); }
+
+        /* Selector aktif (mode sedang berjalan) */
+        .sim-selector-active rect.sim-selector-bg { stroke: #16a34a; stroke-width: 2.4; }
+
+        /* Panel kontrol simulasi mengambang */
+        #simControlPanel {
+            box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+        }
+        #simControlPanel .sim-btn {
+            transition: all 0.15s ease;
+            user-select: none;
+        }
+        #simControlPanel .sim-btn:active { transform: scale(0.96); }
+        .sim-led {
+            width: 10px; height: 10px; border-radius: 9999px;
+            border: 1.5px solid #334155; background: #475569; display: inline-block;
+        }
+        .sim-led.on { background: #16a34a; box-shadow: 0 0 6px #22c55e; border-color: #14532d; }
+        .sim-led.warn { background: #f59e0b; box-shadow: 0 0 6px #fbbf24; border-color: #78350f; }
+        .sim-led.err { background: #dc2626; box-shadow: 0 0 6px #ef4444; border-color: #7f1d1d; }
+        @keyframes simPulse {
+            0%, 100% { box-shadow: 0 0 4px #fbbf24; }
+            50% { box-shadow: 0 0 14px #fbbf24; }
+        }
+        .sim-led.live { animation: simPulse 1s ease-in-out infinite; }
     </style>
 </head>
 <body class="h-screen flex flex-col overflow-hidden text-slate-800 bg-slate-100">
@@ -279,6 +319,13 @@
                     <span class="hidden md:inline">BOM</span>
                 </button>
 
+                <!-- Tombol Simulasi (Mode Jalan Panel) -->
+                <button id="simToggleBtn" onclick="toggleSimulation()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-fuchsia-600 hover:bg-fuchsia-500 text-white border border-fuchsia-700 transition shadow-sm" title="Aktifkan / Matikan Mode Simulasi Panel (Pintasan: S)">
+                    <span>▶️</span>
+                    <span class="hidden sm:inline">Simulasi</span>
+                    <span id="simStatusBadge" class="hidden ml-0.5 px-1.5 py-0.5 rounded bg-white/20 text-[10px]">ON</span>
+                </button>
+
                 <!-- Dropdown Tampilan & Panel (Warna Panel, Kosongkan, Snap, Simetri) -->
                 <div class="relative">
                     <button onclick="toggleMenu('panelViewMenu')" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 transition">
@@ -491,6 +538,90 @@
                     <span>⛶</span>
                     <span id="focusModeText">Fokus</span>
                 </button>
+            </div>
+
+            <!-- =================================================== -->
+            <!-- PANEL KONTROL SIMULASI (Muncul saat Simulasi ON)    -->
+            <!-- =================================================== -->
+            <div id="simControlPanel" class="hidden fixed top-16 right-3 z-40 w-72 bg-slate-900/95 text-white rounded-2xl border border-fuchsia-500/60 p-3.5 text-xs backdrop-blur-md">
+                <div class="flex items-center justify-between mb-2.5 pb-2 border-b border-white/10">
+                    <div class="flex items-center gap-2">
+                        <span class="text-fuchsia-400 text-base">🎬</span>
+                        <span class="font-extrabold tracking-wide">SIMULASI PANEL</span>
+                    </div>
+                    <button onclick="toggleSimulation()" class="px-2 py-0.5 rounded-md bg-rose-600 hover:bg-rose-500 text-[10px] font-bold">OFF</button>
+                </div>
+
+                <!-- Status Selector -->
+                <div class="mb-2.5 p-2 rounded-lg bg-white/5 border border-white/10">
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="text-[10px] uppercase font-bold text-slate-400">Posisi Selector S-40</span>
+                        <span id="simSelectorLabel" class="font-bold text-amber-300">TENGAH (OFF)</span>
+                    </div>
+                    <div class="grid grid-cols-3 gap-1">
+                        <button onclick="simSetSelector('manual')" class="sim-btn py-1 rounded-md text-[10px] font-bold bg-slate-800 hover:bg-emerald-700 border border-slate-600">◀ MANUAL</button>
+                        <button onclick="simSetSelector('tengah')" class="sim-btn py-1 rounded-md text-[10px] font-bold bg-slate-800 hover:bg-slate-700 border border-slate-600">⏹ TENGAH</button>
+                        <button onclick="simSetSelector('auto')" class="sim-btn py-1 rounded-md text-[10px] font-bold bg-slate-800 hover:bg-blue-700 border border-slate-600">AUTO ▶</button>
+                    </div>
+                </div>
+
+                <!-- Tombol Manual -->
+                <div id="simManualGroup" class="mb-2.5">
+                    <div class="text-[10px] uppercase font-bold text-slate-400 mb-1">Tombol Manual</div>
+                    <div class="grid grid-cols-2 gap-1.5">
+                        <button onclick="simPressButton('btn_s41')" class="sim-btn flex items-center justify-center gap-1 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 font-bold text-[11px]">
+                            <span class="sim-led" id="simLed_s41"></span>S-41 (H1)
+                        </button>
+                        <button onclick="simPressButton('btn_s43')" class="sim-btn flex items-center justify-center gap-1 py-2 rounded-lg bg-green-600 hover:bg-green-500 font-bold text-[11px]">
+                            <span class="sim-led" id="simLed_s43"></span>S-43 (H3)
+                        </button>
+                    </div>
+                    <div class="text-[10px] text-slate-400 mt-1 leading-snug">Tekan S-41 → H1 menyala. Tekan LS2 → H1 mati. Tekan S-43 → H3 menyala. Tekan LS1 → H3 mati.</div>
+                </div>
+
+                <!-- Tombol Start Auto (S-44) — hanya tampil saat selector AUTO -->
+                <div id="simAutoGroup" class="hidden mb-2.5">
+                    <div class="text-[10px] uppercase font-bold text-slate-400 mb-1">Tombol Auto</div>
+                    <button id="simS44Btn" onclick="simPressButton('btn_s44')" class="sim-btn w-full flex items-center justify-center gap-1.5 py-2 rounded-lg bg-fuchsia-600 hover:bg-fuchsia-500 font-bold text-[11px]">
+                        <span class="sim-led" id="simLed_s44"></span>▶ START AUTO (S-44)
+                    </button>
+                    <div class="text-[10px] text-slate-400 mt-1 leading-snug">Tekan S-44 → H1+K1 ON. LS2 → H1 mati, 5s → H3+K2 ON. LS1 → H3 mati, 5s → H1+K1 ON. Berulang.</div>
+                </div>
+
+                <!-- Limit Switch -->
+                <div class="mb-2.5">
+                    <div class="text-[10px] uppercase font-bold text-slate-400 mb-1">Limit Switch</div>
+                    <div class="grid grid-cols-2 gap-1.5">
+                        <button onclick="simToggleLS('LS2')" class="sim-btn flex items-center justify-center gap-1 py-2 rounded-lg bg-amber-600 hover:bg-amber-500 font-bold text-[11px]">
+                            <span class="sim-led" id="simLed_LS2"></span>LS 2 (H1→off)
+                        </button>
+                        <button onclick="simToggleLS('LS1')" class="sim-btn flex items-center justify-center gap-1 py-2 rounded-lg bg-purple-600 hover:bg-purple-500 font-bold text-[11px]">
+                            <span class="sim-led" id="simLed_LS1"></span>LS 1 (H3→off)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Emergency -->
+                <div class="mb-2">
+                    <button onclick="simToggleEmergency()" class="sim-btn w-full flex items-center justify-center gap-2 py-2.5 rounded-lg bg-rose-700 hover:bg-rose-600 font-extrabold text-sm border border-rose-500">
+                        <span class="sim-led" id="simLed_EMG"></span>🛑 EMERGENCY S-42
+                    </button>
+                    <div class="text-[10px] text-slate-400 mt-1 leading-snug text-center">Toggle: saat aktif H2 berkedip, semua lampu H1/H3 mati.</div>
+                </div>
+
+                <!-- Status Lampu Live -->
+                <div class="p-2 rounded-lg bg-white/5 border border-white/10">
+                    <div class="text-[10px] uppercase font-bold text-slate-400 mb-1.5">Status Lampu</div>
+                    <div class="grid grid-cols-6 gap-1 text-center text-[10px]">
+                        <div><div class="sim-led mx-auto mb-0.5" id="simLamp_R" style="background:#dc2626"></div>R</div>
+                        <div><div class="sim-led mx-auto mb-0.5" id="simLamp_S" style="background:#eab308"></div>S</div>
+                        <div><div class="sim-led mx-auto mb-0.5" id="simLamp_T" style="background:#16a34a"></div>T</div>
+                        <div><div class="sim-led mx-auto mb-0.5" id="simLamp_H1" style="background:#16a34a"></div>H1</div>
+                        <div><div class="sim-led mx-auto mb-0.5" id="simLamp_H2" style="background:#eab308"></div>H2</div>
+                        <div><div class="sim-led mx-auto mb-0.5" id="simLamp_H3" style="background:#dc2626"></div>H3</div>
+                    </div>
+                    <div id="simAutoTimer" class="hidden mt-1.5 text-center text-[10px] text-blue-300 font-mono">AUTO: H1 → 5.0s</div>
+                </div>
             </div>
         </div>
 
@@ -1437,9 +1568,17 @@
 
             // 1. PILOT LAMP (R, S, T, H1, H2, H3)
             else if (comp.type === 'lamp') {
+                const simLit = (typeof simState !== 'undefined' && simState.active && simLampLit(comp.id));
+                const simBlink = (typeof simState !== 'undefined' && simState.active && comp.id === 'lamp_h2' && simState.emergency);
                 g.appendChild(createSvgEl('circle', { cx: 0, cy: 0, r: 27, fill: 'none', stroke: '#3b82f6', 'stroke-width': 1.5, 'stroke-dasharray': '3,2', opacity: 0, class: 'hover-ring' }));
                 g.appendChild(createSvgEl('circle', { cx: 0, cy: 0, r: 22, fill: '#1e293b', stroke: '#0f172a', 'stroke-width': 1.5, filter: 'url(#dropShadow)' }));
-                g.appendChild(createSvgEl('circle', { cx: 0, cy: 0, r: 17.5, fill: comp.color, stroke: '#334155', 'stroke-width': 1 }));
+                const colorCircle = createSvgEl('circle', { cx: 0, cy: 0, r: 17.5, fill: comp.color, stroke: '#334155', 'stroke-width': 1 });
+                if (typeof simState !== 'undefined' && simState.active) {
+                    if (simBlink) { colorCircle.setAttribute('class', 'sim-blink'); colorCircle.style.color = comp.color; }
+                    else if (simLit) { colorCircle.setAttribute('class', 'sim-lamp-on'); colorCircle.style.color = comp.color; }
+                    else { colorCircle.setAttribute('class', 'sim-lamp-dim'); colorCircle.setAttribute('fill', '#475569'); }
+                }
+                g.appendChild(colorCircle);
                 g.appendChild(createSvgEl('ellipse', { cx: -5, cy: -6, rx: 6, ry: 3.5, fill: '#ffffff', opacity: 0.45, transform: 'rotate(-25 -5 -6)' }));
 
                 const lbl = createSvgEl('text', { x: 0, y: 37, 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': 800, fill: '#0f172a' });
@@ -1520,14 +1659,24 @@
                 }));
 
                 // Tombol Aktuator Bulat Berwarna (Dapat diubah warnanya)
-                g.appendChild(createSvgEl('circle', {
+                const actuator = createSvgEl('circle', {
                     cx: 0,
                     cy: 0,
                     r: 14.5,
                     fill: comp.color || '#2b4c9b',
                     stroke: '#0f172a',
                     'stroke-width': 1.2
-                }));
+                });
+                actuator.setAttribute('class', 'sim-actuator');
+                if (typeof simState !== 'undefined' && simState.active && comp.id === 'btn_emg' && simState.emergency) {
+                    actuator.setAttribute('fill', '#7f1d1d');
+                }
+                g.appendChild(actuator);
+                if (typeof simState !== 'undefined' && simState.active) {
+                    if ((comp.id === 'btn_s41' && simState.btnS41) || (comp.id === 'btn_s43' && simState.btnS43) || (comp.id === 'btn_s44' && simState.btnS44)) {
+                        g.setAttribute('class', (g.getAttribute('class') || '') + ' sim-pressed');
+                    }
+                }
 
                 // Kilau halus pada tepi atas tombol agar tampak 3D industrial
                 g.appendChild(createSvgEl('path', {
@@ -1559,7 +1708,12 @@
             // 3. SELECTOR SWITCH (S-40)
             else if (comp.type === 'selector') {
                 g.appendChild(createSvgEl('rect', { x: -30, y: -30, width: 60, height: 60, rx: 6, fill: 'none', stroke: '#3b82f6', 'stroke-width': 1.5, 'stroke-dasharray': '3,2', opacity: 0, class: 'hover-ring' }));
-                g.appendChild(createSvgEl('rect', { x: -26, y: -26, width: 52, height: 52, rx: 4, fill: '#cbd5e1', stroke: '#0f172a', 'stroke-width': 1.8, filter: 'url(#dropShadow)' }));
+                const selBg = createSvgEl('rect', { x: -26, y: -26, width: 52, height: 52, rx: 4, fill: '#cbd5e1', stroke: '#0f172a', 'stroke-width': 1.8, filter: 'url(#dropShadow)' });
+                selBg.setAttribute('class', 'sim-selector-bg');
+                if (typeof simState !== 'undefined' && simState.active && comp.id === 'sel_s40' && simState.selector !== 'tengah') {
+                    g.setAttribute('class', (g.getAttribute('class') || '') + ' sim-selector-active');
+                }
+                g.appendChild(selBg);
 
                 const tI = createSvgEl('text', { x: -17, y: -14, 'text-anchor': 'middle', 'font-size': 8.5, 'font-weight': 800, fill: '#0f172a' });
                 tI.textContent = 'I';
@@ -1864,7 +2018,15 @@
             }
 
             // 7. KONTAKTOR + TOR (K1 / K2)
+            // Saat simulasi aktif: K1 menyala mengikuti H1, K2 menyala mengikuti H3.
+            // Kontak utama (rectangle biru) berubah hijau + glow saat kontaktor aktif.
             else if (comp.type === 'contactor_tor') {
+                const kActive = (typeof simState !== 'undefined' && simContactorActive(comp.id));
+                const contactFill   = kActive ? '#16a34a' : '#2563eb';   // hijau saat aktif, biru saat idle
+                const contactStroke = kActive ? '#86efac' : '#93c5fd';
+                const contactClass  = kActive ? 'sim-lamp-on' : '';
+                const contactStyle  = kActive ? 'color:#16a34a;' : '';
+
                 g.appendChild(createSvgEl('rect', { x: -4, y: -24, width: 70, height: 170, rx: 4, fill: 'transparent', stroke: '#3b82f6', 'stroke-width': 1.5, 'stroke-dasharray': '3,2', opacity: 0, class: 'hover-ring' }));
                 [14, 31, 48].forEach(wx => {
                     g.appendChild(createSvgEl('line', { x1: wx, y1: -22, x2: wx, y2: 0, stroke: '#0f172a', 'stroke-width': 2.2 }));
@@ -1872,18 +2034,32 @@
                 });
                 g.appendChild(createSvgEl('rect', { x: 0, y: 0, width: 62, height: 70, rx: 3, fill: '#1e293b', stroke: '#0f172a', 'stroke-width': 1.5 }));
                 g.appendChild(createSvgEl('rect', { x: 5, y: 16, width: 52, height: 38, rx: 2, fill: '#334155' }));
-                g.appendChild(createSvgEl('rect', { x: 13, y: 27, width: 11, height: 14, rx: 1, fill: '#2563eb', stroke: '#93c5fd', 'stroke-width': 0.8 }));
-                g.appendChild(createSvgEl('rect', { x: 38, y: 27, width: 11, height: 14, rx: 1, fill: '#2563eb', stroke: '#93c5fd', 'stroke-width': 0.8 }));
+                // Dua kontak utama kontaktor — berubah warna & glow saat aktif (K1/K2)
+                const c1 = createSvgEl('rect', { x: 13, y: 27, width: 11, height: 14, rx: 1, fill: contactFill, stroke: contactStroke, 'stroke-width': 0.8 });
+                if (kActive) { c1.setAttribute('class', contactClass); c1.setAttribute('style', contactStyle); }
+                g.appendChild(c1);
+                const c2 = createSvgEl('rect', { x: 38, y: 27, width: 11, height: 14, rx: 1, fill: contactFill, stroke: contactStroke, 'stroke-width': 0.8 });
+                if (kActive) { c2.setAttribute('class', contactClass); c2.setAttribute('style', contactStyle); }
+                g.appendChild(c2);
                 for (let s = 0; s < 4; s++) {
                     g.appendChild(createSvgEl('circle', { cx: 11 + s * 13, cy: 7, r: 2.3, fill: '#cbd5e1' }));
                     g.appendChild(createSvgEl('circle', { cx: 11 + s * 13, cy: 63, r: 2.3, fill: '#cbd5e1' }));
                 }
                 g.appendChild(createSvgEl('rect', { x: 4, y: 74, width: 54, height: 46, rx: 2, fill: '#f8fafc', stroke: '#1e293b', 'stroke-width': 1.3 }));
-                g.appendChild(createSvgEl('circle', { cx: 18, cy: 86, r: 4, fill: '#cbd5e1', stroke: '#475569', 'stroke-width': 1 }));
-                g.appendChild(createSvgEl('circle', { cx: 34, cy: 86, r: 3, fill: '#2563eb' }));
+                // LED indikator TOR: hijau (normal) — saat kontaktor aktif, LED biru ikut menyala terang
+                g.appendChild(createSvgEl('circle', { cx: 18, cy: 86, r: 4, fill: kActive ? '#22c55e' : '#cbd5e1', stroke: '#475569', 'stroke-width': 1 }));
+                g.appendChild(createSvgEl('circle', { cx: 34, cy: 86, r: 3, fill: kActive ? '#16a34a' : '#2563eb' }));
                 g.appendChild(createSvgEl('circle', { cx: 46, cy: 86, r: 3, fill: '#dc2626' }));
                 for (let s = 0; s < 4; s++) {
                     g.appendChild(createSvgEl('circle', { cx: 12 + s * 12, cy: 112, r: 2.3, fill: '#94a3b8' }));
+                }
+                // Badge kecil "ON" di pojok kanan atas kontaktor saat sedang menyala
+                if (kActive) {
+                    const badge = createSvgEl('rect', { x: 44, y: -22, width: 22, height: 11, rx: 2.5, fill: '#16a34a', stroke: '#0f172a', 'stroke-width': 0.8 });
+                    g.appendChild(badge);
+                    const bTxt = createSvgEl('text', { x: 55, y: -13.5, 'text-anchor': 'middle', 'font-size': 7, 'font-weight': 800, fill: '#ffffff' });
+                    bTxt.textContent = 'ON';
+                    g.appendChild(bTxt);
                 }
 
                 if (comp.leaderX !== undefined) {
@@ -2257,6 +2433,14 @@
             g.addEventListener('pointerdown', (evt) => {
                 if (wireDrawingMode || dimDrawingMode) return;
                 evt.stopPropagation();
+                // Saat simulasi aktif, klik tombol/selector/emergency memicu aksi simulasi (bukan drag)
+                if (typeof simState !== 'undefined' && simState.active) {
+                    if (comp.type === 'pushbutton' || comp.type === 'emergency' || comp.type === 'selector') {
+                        evt.preventDefault();
+                        simHandleComponentClick(comp);
+                        return;
+                    }
+                }
                 if (g.setPointerCapture && evt.pointerId !== undefined) {
                     try { g.setPointerCapture(evt.pointerId); } catch (e) {}
                 }
@@ -2268,6 +2452,13 @@
 
             g.addEventListener('click', (evt) => {
                 evt.stopPropagation();
+                // Saat simulasi aktif, klik selector memutar posisi simulasi
+                if (typeof simState !== 'undefined' && simState.active) {
+                    if (comp.type === 'selector') {
+                        simRotateSelector(comp);
+                    }
+                    return;
+                }
                 if (comp.type === 'selector' && dragOffset.moved < 4) {
                     pushUndoState();
                     const angles = [-38, 0, 38];
@@ -4714,6 +4905,519 @@
             applyPanelBackgroundColors();
             renderAllComponents();
             updateUndoRedoButtons();
+            simInit();
+        }
+
+        /* ===================================================================== */
+        /* ============================ SIMULASI =============================== */
+        /* ===================================================================== */
+        /*
+         * Logika Simulasi Panel:
+         *  - Saat simulasi ON: lampu R, S, T menyala (indikator daya).
+         *  - Selector TENGAH (off): semua tombol S-41/S-43/LS tidak bisa
+         *    diaktifkan, H1/H3 mati.
+         *  - Selector KIRI (MANUAL): tekan S-41 -> H1 menyala; tekan LS2 ->
+         *    H1 mati. Tekan S-43 -> H3 menyala; tekan LS1 -> H3 mati.
+         *  - Selector KANAN (AUTO): tekan S-44 → H1+K1 menyala (menunggu LS2).
+         *    LS2 aktif → H1+K1 mati, tunggu 5 detik → H3+K2 menyala (menunggu LS1).
+         *    LS1 aktif → H3+K2 mati, tunggu 5 detik → H1+K1 menyala kembali.
+         *    Berulang sampai selector dipindah ke TENGAH/MANUAL atau emergency aktif.
+         *  - Emergency toggle: saat aktif H2 berkedip, semua H1/H3 mati,
+         *    selector diabaikan.
+         *    Saat emergency dilepas (mati lalu dinyalakan kembali):
+         *    - Mode MANUAL: kondisi lampu H1/H3 dikembalikan ke state
+         *      sebelum emergency diaktifkan (ingat state sebelumnya).
+         *    - Mode AUTO: tetap harus menekan tombol S-44 (START AUTO)
+         *      lagi untuk memulai siklus (tidak auto-restart).
+         *  - Kontaktor K1 aktif mengikuti H1 (saat H1 menyala, K1 ikut aktif).
+         *  - Kontaktor K2 aktif mengikuti H3 (saat H3 menyala, K2 ikut aktif).
+         *  - Lampu mati semua (kecuali R/S/T) bila selector TENGAH atau
+         *    emergency aktif.
+         */
+
+        const simState = {
+            active: false,            // mode simulasi on/off
+            selector: 'tengah',       // 'manual' | 'tengah' | 'auto'
+            emergency: false,         // toggle emergency
+            btnS41: false,            // status tekan S-41 (momentary)
+            btnS43: false,            // status tekan S-43 (momentary)
+            btnS44: false,            // status tekan S-44 / START AUTO (momentary)
+            autoStarted: false,      // TRUE hanya setelah S-44 ditekan di mode AUTO
+            ls1: false,               // status limit switch LS1 (latch toggle)
+            ls2: false,               // status limit switch LS2 (latch toggle)
+            h1: false,                // lampu H1 nyala?
+            h3: false,                // lampu H3 nyala?
+            autoPhase: 'H1',          // 'H1' atau 'H3' (fase auto)
+            autoRemaining: 0,         // sisa detik fase auto
+            autoTimer: null,          // interval handle
+            preEmergencyH1: false,    // simpan state H1 sebelum emergency (restore mode MANUAL)
+            preEmergencyH3: false     // simpan state H3 sebelum emergency (restore mode MANUAL)
+        };
+
+        // Helper: menentukan apakah sebuah lampu sedang menyala (untuk rendering)
+        function simLampLit(lampId) {
+            if (!simState.active) return false;
+            // R, S, T selalu menyala saat simulasi aktif (indikator daya)
+            if (lampId === 'lamp_r' || lampId === 'lamp_s' || lampId === 'lamp_t') return true;
+            // H2 hanya menyala (kedip) saat emergency aktif
+            if (lampId === 'lamp_h2') return simState.emergency;
+            // H1 dan H3 hanya menyala jika selector tidak tengah dan emergency tidak aktif
+            if (simState.emergency) return false;
+            if (simState.selector === 'tengah') return false;
+            // Mode AUTO: siklus hanya jalan jika S-44 (START AUTO) sudah ditekan
+            if (simState.selector === 'auto' && !simState.autoStarted) return false;
+            if (lampId === 'lamp_h1') return simState.h1;
+            if (lampId === 'lamp_h3') return simState.h3;
+            return false;
+        }
+
+        // Helper: menentukan apakah kontaktor K1/K2 sedang aktif (mengikuti H1/H3)
+        // K1 aktif saat H1 menyala, K2 aktif saat H3 menyala.
+        function simContactorActive(compId) {
+            if (!simState.active) return false;
+            if (simState.emergency) return false;
+            if (compId === 'dev_k1') return simState.h1;   // K1 aktif saat H1 menyala
+            if (compId === 'dev_k2') return simState.h3;   // K2 aktif saat H3 menyala
+            return false;
+        }
+
+        // Inisialisasi simulasi (dipanggil dari initApp)
+        function simInit() {
+            simUpdatePanel();
+            simUpdateLampLeds();
+            // Pintasan keyboard: S = toggle simulasi, E = emergency
+            document.addEventListener('keydown', (e) => {
+                if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+                if (e.key === 's' || e.key === 'S') { if (!e.ctrlKey && !e.metaKey) { e.preventDefault(); toggleSimulation(); } }
+                if (e.key === 'e' || e.key === 'E') { if (simState.active) { e.preventDefault(); simToggleEmergency(); } }
+            });
+        }
+
+        // Aktifkan / matikan mode simulasi
+        function toggleSimulation() {
+            simState.active = !simState.active;
+            const btn = document.getElementById('simToggleBtn');
+            const badge = document.getElementById('simStatusBadge');
+            const panel = document.getElementById('simControlPanel');
+            if (simState.active) {
+                if (btn) { btn.classList.add('ring-2','ring-fuchsia-300'); }
+                if (badge) badge.classList.remove('hidden');
+                if (panel) panel.classList.remove('hidden');
+                showToast('▶️ Simulasi AKTIF. Lampu R, S, T menyala. Atur selector untuk mulai.');
+            } else {
+                if (btn) { btn.classList.remove('ring-2','ring-fuchsia-300'); }
+                if (badge) badge.classList.add('hidden');
+                if (panel) panel.classList.add('hidden');
+                simResetOutputs();
+                showToast('⏹ Simulasi dimatikan.');
+            }
+            simUpdatePanel();
+            renderAllComponents();
+        }
+
+        // Reset semua output lampu & state saat simulasi berhenti / emergency
+        function simResetOutputs() {
+            simState.h1 = false;
+            simState.h3 = false;
+            simState.btnS41 = false;
+            simState.btnS43 = false;
+            simState.btnS44 = false;
+            simState.autoStarted = false;
+            simState.ls1 = false;
+            simState.ls2 = false;
+            simStopAutoTimer();
+            simUpdateLampLeds();
+            simUpdateButtonLeds();
+        }
+
+        // Set posisi selector dari panel kontrol
+        function simSetSelector(pos) {
+            if (!simState.active) return;
+            simState.selector = pos;
+            // Saat pindah selector, hentikan auto timer & reset output
+            simStopAutoTimer();
+            simState.h1 = false;
+            simState.h3 = false;
+            simState.btnS41 = false;
+            simState.btnS43 = false;
+            simState.btnS44 = false;
+            simState.autoStarted = false;  // auto harus di-start ulang via S-44
+            // LS tetap dalam state terakhir (fisik limit switch)
+            simUpdatePanel();
+            simUpdateLampLeds();
+            simUpdateButtonLeds();
+            // NOTE: Mode AUTO TIDAK otomatis mulai siklus.
+            // User harus menekan tombol S-44 (START AUTO) dulu.
+            renderAllComponents();
+            const labels = { manual: 'KIRI (MANUAL)', tengah: 'TENGAH (OFF)', auto: 'KANAN (AUTO)' };
+            const hints = {
+                manual: ' — tekan S-41 / S-43 untuk menyalakan H1 / H3.',
+                tengah: ' — semua tombol nonaktif.',
+                auto: ' — tekan S-44 (START AUTO) untuk memulai siklus.'
+            };
+            showToast(`Selector S-40 → ${labels[pos]}${hints[pos]}`);
+        }
+
+        // Putar selector via klik pada komponen selector di kanvas
+        function simRotateSelector(comp) {
+            if (!simState.active) return;
+            if (comp.id !== 'sel_s40') return;
+            const order = ['manual', 'tengah', 'auto'];
+            // sinkronkan state dengan angle komponen
+            const angleToPos = { '-38': 'manual', '0': 'tengah', '38': 'auto' };
+            const cur = angleToPos[String(comp.angle)] || 'tengah';
+            const idx = order.indexOf(cur);
+            const next = order[(idx + 1) % order.length];
+            // update angle komponen agar knob ikut berputar
+            const posToAngle = { manual: -38, tengah: 0, auto: 38 };
+            comp.angle = posToAngle[next];
+            simSetSelector(next);
+        }
+
+        // Tekan tombol manual dari panel kontrol atau klik komponen
+        function simPressButton(compId) {
+            if (!simState.active) return;
+            if (simState.emergency) { showToast('🛑 Emergency aktif — tombol diblokir.'); return; }
+            // Tombol S-44 (START AUTO) hanya berfungsi di mode AUTO
+            if (compId === 'btn_s44') {
+                if (simState.selector !== 'auto') {
+                    showToast('S-44 (START AUTO) hanya berfungsi saat selector di posisi AUTO.');
+                    return;
+                }
+                simState.btnS44 = true;
+                simState.autoStarted = true;
+                simStartAutoCycle();
+                showToast('S-44 ditekan → Siklus AUTO dimulai (H1 5s → H3 5s → ...).');
+                simUpdatePanel();
+                simUpdateLampLeds();
+                simUpdateButtonLeds();
+                renderAllComponents();
+                // lepaskan tekanan tombol setelah 250ms (efek momentary)
+                setTimeout(() => {
+                    simState.btnS44 = false;
+                    simUpdateButtonLeds();
+                    renderAllComponents();
+                }, 250);
+                return;
+            }
+            // Tombol S-41 / S-43 hanya berfungsi di mode MANUAL
+            if (simState.selector !== 'manual') {
+                showToast('Selector di TENGAH / AUTO — tombol manual tidak bisa diaktifkan.');
+                return;
+            }
+            if (compId === 'btn_s41') {
+                simState.btnS41 = true;
+                simState.h1 = true;          // H1 menyala saat S-41 ditekan
+                showToast('S-41 ditekan → H1 menyala. Tekan LS2 untuk mematikan.');
+            } else if (compId === 'btn_s43') {
+                simState.btnS43 = true;
+                simState.h3 = true;          // H3 menyala saat S-43 ditekan
+                showToast('S-43 ditekan → H3 menyala. Tekan LS1 untuk mematikan.');
+            }
+            simUpdatePanel();
+            simUpdateLampLeds();
+            simUpdateButtonLeds();
+            renderAllComponents();
+            // lepaskan tekanan tombol setelah 250ms (efek momentary)
+            setTimeout(() => {
+                if (compId === 'btn_s41') simState.btnS41 = false;
+                if (compId === 'btn_s43') simState.btnS43 = false;
+                simUpdateButtonLeds();
+                renderAllComponents();
+            }, 250);
+        }
+
+        // Stop siklus AUTO manual (dipakai untuk tombol STOP AUTO opsional)
+        function simStopAuto() {
+            simState.autoStarted = false;
+            simState.h1 = false;
+            simState.h3 = false;
+            simState.btnS44 = false;
+            simStopAutoTimer();
+            simUpdatePanel();
+            simUpdateLampLeds();
+            simUpdateButtonLeds();
+            renderAllComponents();
+            showToast('⏹ Siklus AUTO dihentikan. Tekan S-44 untuk memulai lagi.');
+        }
+
+        // Toggle limit switch (LS1 / LS2)
+        // Mode MANUAL: LS toggle (latch) — LS2 ON mematikan H1, LS1 ON mematikan H3.
+        // Mode AUTO: LS sebagai trigger transisi fase siklus:
+        //   LS2 (saat H1 aktif) → H1+K1 mati, mulai hitung 5s → H3+K2 menyala.
+        //   LS1 (saat H3 aktif) → H3+K2 mati, mulai hitung 5s → H1+K1 menyala.
+        function simToggleLS(name) {
+            if (!simState.active) return;
+            if (simState.emergency) { showToast('🛑 Emergency aktif — LS diblokir.'); return; }
+
+            // === MODE MANUAL ===
+            if (simState.selector === 'manual') {
+                if (name === 'LS2') {
+                    simState.ls2 = !simState.ls2;
+                    if (simState.ls2) simState.h1 = false;   // LS2 ditekan → H1 mati
+                    showToast(simState.ls2 ? 'LS2 ditekan → H1 mati.' : 'LS2 dilepas.');
+                } else if (name === 'LS1') {
+                    simState.ls1 = !simState.ls1;
+                    if (simState.ls1) simState.h3 = false;   // LS1 ditekan → H3 mati
+                    showToast(simState.ls1 ? 'LS1 ditekan → H3 mati.' : 'LS1 dilepas.');
+                }
+            }
+            // === MODE AUTO (siklus harus sudah dimulai via S-44) ===
+            else if (simState.selector === 'auto' && simState.autoStarted) {
+                if (name === 'LS2' && simState.autoPhase === 'H1') {
+                    // LS2 dipicu saat H1+K1 aktif → H1+K1 mati, mulai hitung 5s ke H3+K2
+                    simState.ls2 = true;
+                    simState.h1 = false;
+                    simState.autoPhase = 'WAIT_TO_H3';
+                    simState.autoRemaining = 5;
+                    showToast('LS2 ditekan → H1 & K1 mati. Menunggu 5 detik untuk H3 & K2...');
+                } else if (name === 'LS1' && simState.autoPhase === 'H3') {
+                    // LS1 dipicu saat H3+K2 aktif → H3+K2 mati, mulai hitung 5s ke H1+K1
+                    simState.ls1 = true;
+                    simState.h3 = false;
+                    simState.autoPhase = 'WAIT_TO_H1';
+                    simState.autoRemaining = 5;
+                    showToast('LS1 ditekan → H3 & K2 mati. Menunggu 5 detik untuk H1 & K1...');
+                } else {
+                    showToast('LS tidak berlaku pada fase ini (tunggu lampu aktif yang sesuai).');
+                    return;
+                }
+            } else {
+                showToast('LS hanya berfungsi di mode MANUAL atau AUTO (setelah S-44 ditekan).');
+                return;
+            }
+            simUpdatePanel();
+            simUpdateLampLeds();
+            simUpdateButtonLeds();
+            renderAllComponents();
+        }
+
+        // Toggle emergency (S-42)
+        function simToggleEmergency() {
+            if (!simState.active) return;
+            simState.emergency = !simState.emergency;
+            if (simState.emergency) {
+                // Saat emergency aktif: simpan state H1/H3 (untuk restore mode MANUAL),
+                // matikan H1/H3, hentikan auto, H2 akan kedip
+                simState.preEmergencyH1 = simState.h1;
+                simState.preEmergencyH3 = simState.h3;
+                simState.h1 = false;
+                simState.h3 = false;
+                simState.btnS41 = false;
+                simState.btnS43 = false;
+                simState.btnS44 = false;
+                simState.autoStarted = false;  // siklus auto harus di-start ulang via S-44
+                simStopAutoTimer();
+                showToast('🛑 EMERGENCY AKTIF — H2 berkedip, semua H1/H3 mati.');
+            } else {
+                // Saat emergency dilepas: perilaku berbeda per mode selector
+                if (simState.selector === 'manual') {
+                    // Mode MANUAL: kembalikan kondisi lampu H1/H3 sesuai state sebelum emergency
+                    simState.h1 = simState.preEmergencyH1;
+                    simState.h3 = simState.preEmergencyH3;
+                    showToast('✅ Emergency dilepas. Mode MANUAL — lampu H1/H3 dikembalikan ke kondisi sebelum emergency.');
+                } else if (simState.selector === 'auto') {
+                    // Mode AUTO: tetap harus menekan tombol S-44 (START AUTO) untuk melanjutkan
+                    showToast('✅ Emergency dilepas. Mode AUTO — tekan S-44 (START AUTO) lagi untuk melanjutkan siklus.');
+                } else {
+                    // Selector TENGAH: tidak ada yang perlu dikembalikan
+                    showToast('✅ Emergency dilepas.');
+                }
+            }
+            simUpdatePanel();
+            simUpdateLampLeds();
+            simUpdateButtonLeds();
+            renderAllComponents();
+        }
+
+        // Klik komponen di kanvas (tombol/emergency/selector) saat simulasi aktif
+        function simHandleComponentClick(comp) {
+            if (!simState.active) return;
+            if (comp.type === 'emergency' || comp.id === 'btn_emg') {
+                simToggleEmergency();
+            } else if (comp.type === 'pushbutton') {
+                simPressButton(comp.id);
+            } else if (comp.type === 'selector') {
+                simRotateSelector(comp);
+            }
+        }
+
+        // Mulai siklus otomatis berbasis limit switch + delay 5 detik:
+        //   S-44 ditekan → H1+K1 ON (fase 'H1', menunggu LS2)
+        //   LS2 dipicu   → H1+K1 OFF, hitung 5s (fase 'WAIT_TO_H3') → H3+K2 ON (fase 'H3')
+        //   LS1 dipicu   → H3+K2 OFF, hitung 5s (fase 'WAIT_TO_H1') → H1+K1 ON (fase 'H1')
+        //   Berulang sampai selector ≠ auto, emergency aktif, atau auto distop.
+        // Hanya dipanggil saat S-44 (START AUTO) ditekan di mode AUTO.
+        function simStartAutoCycle() {
+            simStopAutoTimer();
+            // Fase awal: H1+K1 menyala, menunggu LS2 dipicu
+            simState.autoPhase = 'H1';
+            simState.autoRemaining = 0;
+            simState.h1 = true;
+            simState.h3 = false;
+            simState.ls1 = false;
+            simState.ls2 = false;
+            simUpdatePanel();
+            simUpdateLampLeds();
+            simUpdateButtonLeds();
+            renderAllComponents();
+            // Interval 1 detik: hanya menghitung mundur saat di fase WAIT
+            simState.autoTimer = setInterval(() => {
+                if (!simState.active || simState.emergency || simState.selector !== 'auto' || !simState.autoStarted) {
+                    simStopAutoTimer();
+                    return;
+                }
+                // Hanya proses countdown pada fase WAIT (transisi 5 detik)
+                if (simState.autoPhase === 'WAIT_TO_H3' || simState.autoPhase === 'WAIT_TO_H1') {
+                    simState.autoRemaining -= 1;
+                    if (simState.autoRemaining <= 0) {
+                        if (simState.autoPhase === 'WAIT_TO_H3') {
+                            // Transisi selesai → H3+K2 menyala, menunggu LS1
+                            simState.autoPhase = 'H3';
+                            simState.h3 = true;
+                            simState.h1 = false;
+                            simState.ls2 = false;   // reset LS2 untuk siklus berikutnya
+                        } else {
+                            // Transisi selesai → H1+K1 menyala kembali, menunggu LS2
+                            simState.autoPhase = 'H1';
+                            simState.h1 = true;
+                            simState.h3 = false;
+                            simState.ls1 = false;   // reset LS1 untuk siklus berikutnya
+                        }
+                    }
+                    simUpdatePanel();
+                    simUpdateLampLeds();
+                    simUpdateButtonLeds();
+                    renderAllComponents();
+                }
+            }, 1000);
+        }
+
+        function simStopAutoTimer() {
+            if (simState.autoTimer) {
+                clearInterval(simState.autoTimer);
+                simState.autoTimer = null;
+            }
+            const t = document.getElementById('simAutoTimer');
+            if (t) t.classList.add('hidden');
+        }
+
+        // Update teks/label panel kontrol simulasi
+        function simUpdatePanel() {
+            const sl = document.getElementById('simSelectorLabel');
+            if (sl) {
+                const labels = { manual: 'KIRI (MANUAL)', tengah: 'TENGAH (OFF)', auto: 'KANAN (AUTO)' };
+                sl.textContent = labels[simState.selector];
+                sl.className = 'font-bold ' + (simState.selector === 'manual' ? 'text-emerald-300' : simState.selector === 'auto' ? 'text-blue-300' : 'text-amber-300');
+            }
+            // Sembunyikan grup manual bila selector bukan manual
+            const mg = document.getElementById('simManualGroup');
+            if (mg) {
+                if (simState.selector === 'manual' && !simState.emergency) {
+                    mg.classList.remove('hidden','opacity-50','pointer-events-none');
+                } else {
+                    mg.classList.add('hidden');
+                }
+            }
+            // Tampilkan grup AUTO (tombol S-44) hanya saat selector AUTO & emergency tidak aktif
+            const ag = document.getElementById('simAutoGroup');
+            if (ag) {
+                if (simState.selector === 'auto' && !simState.emergency) {
+                    ag.classList.remove('hidden');
+                    // Ubah label tombol S-44 sesuai status autoStarted
+                    const s44Btn = document.getElementById('simS44Btn');
+                    if (s44Btn) {
+                        if (simState.autoStarted) {
+                            s44Btn.textContent = '⏹ STOP AUTO';
+                            s44Btn.className = 'sim-btn w-full flex items-center justify-center gap-1.5 py-2 rounded-lg bg-rose-600 hover:bg-rose-500 font-bold text-[11px]';
+                            s44Btn.setAttribute('onclick', 'simStopAuto()');
+                        } else {
+                            s44Btn.textContent = '▶ START AUTO (S-44)';
+                            s44Btn.className = 'sim-btn w-full flex items-center justify-center gap-1.5 py-2 rounded-lg bg-fuchsia-600 hover:bg-fuchsia-500 font-bold text-[11px]';
+                            s44Btn.setAttribute('onclick', "simPressButton('btn_s44')");
+                        }
+                    }
+                } else {
+                    ag.classList.add('hidden');
+                }
+            }
+            // Timer auto: tampilkan info fase & countdown hanya jika auto sudah berjalan
+            const t = document.getElementById('simAutoTimer');
+            if (t) {
+                if (simState.selector === 'auto' && simState.autoStarted && !simState.emergency) {
+                    t.classList.remove('hidden');
+                    if (simState.autoPhase === 'H1') {
+                        t.textContent = 'AUTO: H1+K1 ON — menunggu LS2';
+                    } else if (simState.autoPhase === 'H3') {
+                        t.textContent = 'AUTO: H3+K2 ON — menunggu LS1';
+                    } else if (simState.autoPhase === 'WAIT_TO_H3') {
+                        t.textContent = `AUTO: H1 mati — tunggu ${simState.autoRemaining}s → H3+K2 ON`;
+                    } else if (simState.autoPhase === 'WAIT_TO_H1') {
+                        t.textContent = `AUTO: H3 mati — tunggu ${simState.autoRemaining}s → H1+K1 ON`;
+                    } else {
+                        t.textContent = 'AUTO: aktif';
+                    }
+                } else {
+                    t.classList.add('hidden');
+                }
+            }
+        }
+
+        // Update LED status lampu kecil di panel kontrol
+        function simUpdateLampLeds() {
+            const map = {
+                simLamp_R: simLampLit('lamp_r'),
+                simLamp_S: simLampLit('lamp_s'),
+                simLamp_T: simLampLit('lamp_t'),
+                simLamp_H1: simLampLit('lamp_h1'),
+                simLamp_H2: simLampLit('lamp_h2'),
+                simLamp_H3: simLampLit('lamp_h3')
+            };
+            for (const [id, on] of Object.entries(map)) {
+                const el = document.getElementById(id);
+                if (!el) continue;
+                el.classList.remove('on','warn','err','live','sim-blink');
+                if (on) {
+                    if (id === 'simLamp_H2') el.classList.add('err','live');
+                    else el.classList.add('on');
+                }
+            }
+        }
+
+        // Update LED kecil untuk tombol / LS / emergency
+        function simUpdateButtonLeds() {
+            const set = (id, on, cls) => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                el.classList.remove('on','warn','err');
+                if (on) el.classList.add(cls || 'on');
+            };
+            set('simLed_s41', simState.btnS41, 'on');
+            set('simLed_s43', simState.btnS43, 'on');
+            set('simLed_s44', simState.btnS44 || simState.autoStarted, 'on');
+            set('simLed_LS2', simState.ls2, 'warn');
+            set('simLed_LS1', simState.ls1, 'warn');
+            set('simLed_EMG', simState.emergency, 'err');
+        }
+
+        // Inisialisasi awal setelah DOM siap
+        function initApp() {
+            svg = document.getElementById('panelSvg');
+            structureLayer = document.getElementById('structureLayer');
+            componentsLayer = document.getElementById('componentsLayer');
+            wiresLayer = document.getElementById('wiresLayer');
+            dimensionsLayer = document.getElementById('dimensionsLayer');
+            wireHandlesLayer = document.getElementById('wireHandlesLayer');
+            selectionBox = document.getElementById('selectionBox');
+            vGuide = document.getElementById('vGuide');
+            hGuide = document.getElementById('hGuide');
+
+            attachGlobalEvents();
+            loadFromLocalStorage();
+            applyPanelBackgroundColors();
+            renderAllComponents();
+            updateUndoRedoButtons();
+            simInit();
         }
 
         if (document.readyState === 'loading') {
